@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#161826"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tv_dialog_snippet_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="New Snippet"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Name"
+        android:textColor="#A6ACCD"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/et_snippet_name"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="6dp"
+        android:background="#202438"
+        android:hint="e.g. Git Pull"
+        android:inputType="text"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:singleLine="true"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#6C7293"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Command"
+        android:textColor="#A6ACCD"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/et_snippet_command"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_marginTop="6dp"
+        android:background="#202438"
+        android:fontFamily="monospace"
+        android:gravity="top|start"
+        android:hint="git pull origin main"
+        android:inputType="textMultiLine"
+        android:padding="12dp"
+        android:textColor="#82AAFF"
+        android:textColorHint="#6C7293"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cancel_snippet"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:backgroundTint="#23273C"
+            android:text="Cancel"
+            android:textAllCaps="false"
+            android:textColor="#A6ACCD"
+            app:cornerRadius="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save_snippet"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:backgroundTint="#82AAFF"
+            android:text="Save"
+            android:textAllCaps="false"
+            android:textColor="#0F111A"
+            android:textStyle="bold"
+            app:cornerRadius="8dp" />
+    </LinearLayout>
+
+</LinearLayout>

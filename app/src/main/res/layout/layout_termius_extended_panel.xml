@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/termius_extended_panel_root"
+    android:layout_width="match_parent"
+    android:layout_height="320dp"
+    android:background="#121420"
+    android:orientation="vertical">
+
+    <!-- Top Content Area (Holds Keypad, Snippets, or History) -->
+    <FrameLayout
+        android:id="@+id/extended_content_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ================= TAB 1: KEYPAD GRID (Photo 3 & 4) ================= -->
+        <ScrollView
+            android:id="@+id/view_extended_keypad"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="vertical"
+            android:overScrollMode="never"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:id="@+id/container_keypad_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="4dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="8dp">
+
+                <!-- Row 1: Customize (wide) + 4 Action Buttons (✨, 🗝, <->, 📎) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_keypad_customize"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="3.2"
+                        android:layout_marginHorizontal="2dp"
+                        android:background="@drawable/bg_termius_key"
+                        app:backgroundTint="@null"
+                        android:text="⚙ Customize"
+                        android:textColor="#EEFFFF"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textAllCaps="false"
+                        app:cornerRadius="6dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:padding="0dp" />
+
+                    <ImageButton
+                        android:id="@+id/btn_keypad_sparkle"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:background="@drawable/bg_termius_key"
+                        android:src="@drawable/ic_termius_sparkle"
+                        app:tint="#8F9BA8"
+                        android:contentDescription="Assistant"
+                        android:scaleType="centerInside" />
+
+                    <ImageButton
+                        android:id="@+id/btn_keypad_key"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:background="@drawable/bg_termius_key"
+                        android:src="@drawable/ic_termius_key"
+                        app:tint="#8F9BA8"
+                        android:contentDescription="Sudo / Key"
+                        android:scaleType="centerInside" />
+
+                    <ImageButton
+                        android:id="@+id/btn_keypad_move"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:background="@drawable/bg_termius_key"
+                        android:src="@drawable/ic_termius_move"
+                        app:tint="#8F9BA8"
+                        android:contentDescription="Move / Expand"
+                        android:scaleType="centerInside" />
+
+                    <ImageButton
+                        android:id="@+id/btn_keypad_paste"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="2dp"
+                        android:background="@drawable/bg_termius_key"
+                        android:src="@drawable/ic_termius_paste"
+                        app:tint="#8F9BA8"
+                        android:contentDescription="Paste"
+                        android:scaleType="centerInside" />
+                </LinearLayout>
+
+                <!-- Additional dynamic or predefined keypad rows will be inflated here -->
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ================= TAB 2: SNIPPETS (Photo 5) ================= -->
+        <FrameLayout
+            android:id="@+id/view_extended_snippets"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <!-- Empty State (Photo 5) -->
+            <LinearLayout
+                android:id="@+id/layout_snippets_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingHorizontal="24dp"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_termius_key"
+                    android:layout_marginBottom="18dp">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_termius_snippets"
+                        app:tint="#8F9BA8"
+                        android:contentDescription="Snippets" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="There are no snippets"
+                    android:textColor="#E6F8F2"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Store your most used commands to reuse them in one click."
+                    android:textColor="#8F9BA8"
+                    android:textSize="13sp"
+                    android:gravity="center"
+                    android:layout_marginBottom="24dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_create_snippet_empty"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_termius_key"
+                    app:backgroundTint="@null"
+                    android:text="Create snippet"
+                    android:textColor="#E6F8F2"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    app:cornerRadius="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp" />
+            </LinearLayout>
+
+            <!-- Populated State -->
+            <LinearLayout
+                android:id="@+id/layout_snippets_populated"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <!-- Search & Add Bar -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp"
+                    android:paddingTop="6dp">
+
+                    <EditText
+                        android:id="@+id/et_search_snippets"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_search_input"
+                        android:hint="Search"
+                        android:textColorHint="#8F9BA8"
+                        android:textColor="#EEFFFF"
+                        android:textSize="13sp"
+                        android:paddingHorizontal="12dp"
+                        android:drawableStart="@drawable/ic_search"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="#8F9BA8"
+                        android:singleLine="true"
+                        android:imeOptions="actionDone" />
+
+                    <ImageButton
+                        android:id="@+id/btn_add_snippet"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_termius_key"
+                        android:src="@drawable/ic_add_24"
+                        app:tint="#4ECCA3"
+                        android:contentDescription="Add Snippet"
+                        android:scaleType="centerInside" />
+                </LinearLayout>
+
+                <ListView
+                    android:id="@+id/list_snippets"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:divider="@null"
+                    android:dividerHeight="0dp"
+                    android:overScrollMode="never" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- ================= TAB 3: COMMAND HISTORY (Photo 6) ================= -->
+        <LinearLayout
+            android:id="@+id/view_extended_history"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Search Bar (Photo 6) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="14dp"
+                android:paddingTop="6dp">
+
+                <EditText
+                    android:id="@+id/et_search_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_search_input"
+                    android:hint="Search"
+                    android:textColorHint="#8F9BA8"
+                    android:textColor="#EEFFFF"
+                    android:textSize="13sp"
+                    android:paddingHorizontal="12dp"
+                    android:drawableStart="@drawable/ic_search"
+                    android:drawablePadding="8dp"
+                    android:drawableTint="#8F9BA8"
+                    android:singleLine="true"
+                    android:imeOptions="actionDone" />
+            </LinearLayout>
+
+            <ListView
+                android:id="@+id/list_history"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:divider="@null"
+                android:dividerHeight="0dp"
+                android:overScrollMode="never" />
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- Divider Line -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1B1E30" />
+
+    <!-- ================= BOTTOM NAVIGATION BAR (Photo 3, 5, 6) ================= -->
+    <LinearLayout
+        android:id="@+id/layout_extended_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:background="#121420"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+
+        <!-- Tab 1: Keypad Grid (㗊) -->
+        <FrameLayout
+            android:id="@+id/btn_nav_keypad"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_termius_nav_pill_active"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/iv_nav_keypad"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_termius_grid"
+                app:tint="#4ECCA3"
+                android:contentDescription="Keypad" />
+        </FrameLayout>
+
+        <!-- Tab 2: Snippets ({}) -->
+        <FrameLayout
+            android:id="@+id/btn_nav_snippets"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/iv_nav_snippets"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_termius_snippets"
+                app:tint="#8F9BA8"
+                android:contentDescription="Snippets" />
+        </FrameLayout>
+
+        <!-- Tab 3: History (🕒) -->
+        <FrameLayout
+            android:id="@+id/btn_nav_history"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/iv_nav_history"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_termius_history"
+                app:tint="#8F9BA8"
+                android:contentDescription="History" />
+        </FrameLayout>
+
+        <!-- Tab 4: Theme / Styling (🎨) -->
+        <FrameLayout
+            android:id="@+id/btn_nav_themes"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/iv_nav_themes"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_palette_24"
+                app:tint="#8F9BA8"
+                android:contentDescription="Themes" />
+        </FrameLayout>
+
+        <!-- Tab 5: Soft Keyboard (⌨) -->
+        <FrameLayout
+            android:id="@+id/btn_nav_keyboard"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/iv_nav_keyboard"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_termius_keyboard"
+                app:tint="#8F9BA8"
+                android:contentDescription="Keyboard" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

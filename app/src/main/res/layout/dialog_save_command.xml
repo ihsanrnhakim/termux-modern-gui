@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/shape_dialog_saved_tool" android:padding="22.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="22.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚡" android:layout_marginEnd="8.0dip" />
+        <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/tv_dialog_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Edit Saved Tool" />
+    </LinearLayout>
+    <TextView android:textSize="12.5sp" android:textColor="#ff94a3b8" android:id="@id/tv_dialog_subtitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:layout_marginBottom="16.0dip" android:text="Create a direct launch path into your active environment" />
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_input_rounded_light" android:paddingLeft="12.0dip" android:paddingTop="9.0dip" android:paddingRight="12.0dip" android:paddingBottom="9.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip">
+        <TextView android:textSize="11.5sp" android:textColor="#ff64748b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Shortcut Name (e.g. Antigravity CLI)" />
+        <EditText android:textSize="15.0sp" android:textColor="#ff0f172a" android:id="@id/et_dialog_name" android:background="@null" android:padding="0.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:singleLine="true" />
+    </LinearLayout>
+    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="6.0dip" android:text="Environment:" />
+    <FrameLayout android:background="@drawable/shape_dropdown_dark" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginBottom="12.0dip">
+        <Spinner android:id="@id/spinner_dialog_environment" android:layout_width="fill_parent" android:layout_height="fill_parent" android:backgroundTint="#ff8e9aa8" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_input_rounded_light" android:paddingLeft="12.0dip" android:paddingTop="9.0dip" android:paddingRight="12.0dip" android:paddingBottom="9.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip">
+        <TextView android:textSize="11.5sp" android:textColor="#ff64748b" android:id="@id/tv_dialog_cmd_hint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Detected Launch Command" />
+        <EditText android:textSize="15.0sp" android:textColor="#ff0f172a" android:id="@id/et_dialog_command" android:background="@null" android:padding="0.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:maxLines="3" android:minLines="1" android:fontFamily="monospace" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_input_rounded_light" android:paddingLeft="12.0dip" android:paddingTop="9.0dip" android:paddingRight="12.0dip" android:paddingBottom="9.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dip">
+        <TextView android:textSize="11.5sp" android:textColor="#ff64748b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Working Directory (e.g. /root or ~)" />
+        <EditText android:textSize="15.0sp" android:textColor="#ff0f172a" android:id="@id/et_dialog_working_dir" android:background="@null" android:padding="0.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="~" android:singleLine="true" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_flow_preview" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dip">
+        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ff8e9aa8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Launch Flow Preview:" />
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ff00e676" android:id="@id/tv_dialog_flow_preview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Ubuntu → 9router" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/shape_logo_card" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dip">
+        <FrameLayout android:background="@drawable/shape_logo_badge_square" android:layout_width="44.0dip" android:layout_height="44.0dip">
+            <ImageView android:layout_gravity="center" android:id="@id/iv_dialog_logo_preview" android:layout_width="28.0dip" android:layout_height="28.0dip" android:src="@drawable/ic_custom_logo_placeholder" android:scaleType="centerInside" android:contentDescription="Tool Icon Preview" />
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Custom Shortcut Logo" />
+            <TextView android:textSize="12.0sp" android:textColor="#ff8e9aa8" android:id="@id/tv_dialog_logo_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Default icon" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/btn_dialog_gallery" android:paddingLeft="14.0dip" android:paddingRight="14.0dip" android:layout_width="wrap_content" android:layout_height="38.0dip" android:minWidth="0.0dip" android:text="GALLERY" android:backgroundTint="#ff00b0ff" app:cornerRadius="8.0dip" />
+    </LinearLayout>
+    <CheckBox android:textSize="13.5sp" android:textColor="#ffffffff" android:id="@id/cb_dialog_pin_home" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="18.0dip" android:checked="true" android:text="📌 Pin to Quick Launch on Home" android:buttonTint="#ff2979ff" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/btn_dialog_cancel" android:layout_width="0.0dip" android:layout_height="48.0dip" android:text="Cancel" android:layout_weight="1.0" android:layout_marginEnd="8.0dip" android:backgroundTint="#ff242b36" app:cornerRadius="10.0dip" app:strokeColor="#33ffffff" app:strokeWidth="1.0dip" />
+        <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/btn_dialog_save" android:layout_width="0.0dip" android:layout_height="48.0dip" android:text="UPDATE" android:layout_weight="1.0" android:layout_marginStart="8.0dip" android:backgroundTint="#ff00e676" app:cornerRadius="10.0dip" />
+    </LinearLayout>
+</LinearLayout>

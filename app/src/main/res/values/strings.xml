@@ -1,47 +1,36 @@
-<?xml version="1.0" encoding="utf-8"?>
-
-<!DOCTYPE resources [
-    <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
-    <!ENTITY TERMUX_APP_NAME "Termux">
-    <!ENTITY TERMUX_API_APP_NAME "Termux:API">
-    <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
-    <!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float">
-    <!ENTITY TERMUX_STYLING_APP_NAME "Termux:Styling">
-    <!ENTITY TERMUX_TASKER_APP_NAME "Termux:Tasker">
-    <!ENTITY TERMUX_WIDGET_APP_NAME "Termux:Widget">
-    ]>
-
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
 
-    <string name="application_name">&TERMUX_APP_NAME;</string>
-    <string name="shared_user_label">&TERMUX_APP_NAME; user</string>
+    <string name="application_name">Termux</string>
+    <string name="termux_gui_app_name">Termux GUI</string>
+    <string name="shared_user_label">Termux user</string>
 
 
 
-    <!-- Termux RUN_COMMAND permission -->
-    <string name="permission_run_command_label">Run commands in &TERMUX_APP_NAME; environment</string>
-    <string name="permission_run_command_description">execute arbitrary commands within &TERMUX_APP_NAME;
+    
+    <string name="permission_run_command_label">Run commands in Termux environment</string>
+    <string name="permission_run_command_description">execute arbitrary commands within Termux
         environment and access files</string>
 
 
 
-    <!-- Termux Bootstrap Packages Installation -->
+    
     <string name="bootstrap_installer_body">Installing bootstrap packages…</string>
     <string name="bootstrap_error_title">Unable to install bootstrap</string>
-    <string name="bootstrap_error_body">&TERMUX_APP_NAME; was unable to install the bootstrap packages.</string>
+    <string name="bootstrap_error_body">Termux was unable to install the bootstrap packages.</string>
     <string name="bootstrap_error_abort">Abort</string>
     <string name="bootstrap_error_try_again">Try again</string>
-    <string name="bootstrap_error_not_primary_user_message">&TERMUX_APP_NAME; can only be run as the primary user.
-        \nBootstrap binaries compiled for &TERMUX_APP_NAME; have hardcoded $PREFIX path and cannot be installed
+    <string name="bootstrap_error_not_primary_user_message">Termux can only be run as the primary user.
+        \nBootstrap binaries compiled for Termux have hardcoded $PREFIX path and cannot be installed
         under any path other than:\n%1$s.</string>
-    <string name="bootstrap_error_installed_on_portable_sd">&TERMUX_APP_NAME; cannot be installed on
+    <string name="bootstrap_error_installed_on_portable_sd">Termux cannot be installed on
         portable/external/removable sd card on your device.
-        \nBootstrap binaries compiled for &TERMUX_APP_NAME; have hardcoded $PREFIX path and cannot be installed
+        \nBootstrap binaries compiled for Termux have hardcoded $PREFIX path and cannot be installed
         under any path other than:\n%1$s.</string>
 
 
 
-    <!-- Terminal Sidebar and Shortcuts -->
+    
     <string name="action_new_session">New session</string>
     <string name="action_new_session_failsafe">Failsafe</string>
     <string name="title_max_terminals_reached">Max terminals reached</string>
@@ -59,7 +48,7 @@
 
 
 
-    <!-- Terminal Popup -->
+    
     <string name="action_select_url">Select URL</string>
     <string name="title_select_url_dialog">Click URL to copy or long press to open</string>
     <string name="title_select_url_none_found">No URL found in the terminal.</string>
@@ -91,22 +80,22 @@
     <string name="msg_generating_report">Generating Report</string>
     <string name="msg_add_termux_debug_info">Add termux debug info to report?</string>
 
-    <string name="error_styling_not_installed">The &TERMUX_STYLING_APP_NAME; Plugin App is not installed.</string>
+    <string name="error_styling_not_installed">The Termux:Styling Plugin App is not installed.</string>
     <string name="action_styling_install">Install</string>
 
 
 
-    <!-- Termux Notifications -->
+    
     <string name="notification_action_exit">Exit</string>
     <string name="notification_action_wake_lock">Acquire wakelock</string>
     <string name="notification_action_wake_unlock">Release wakelock</string>
 
 
 
-    <!-- TermuxService -->
-    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">&TERMUX_APP_NAME; requires
-        \"Display over other apps\" permission to start terminal sessions from background on Android >= 10.
-        Grants it from Settings -> Apps -> &TERMUX_APP_NAME; -> Advanced</string>
+    
+    <string name="error_display_over_other_apps_permission_not_granted_to_start_terminal">Termux requires
+        \"Display over other apps\" permission to start terminal sessions from background on Android &gt;= 10.
+        Grants it from Settings -&gt; Apps -&gt; Termux -&gt; Advanced</string>
     <string name="error_termux_service_invalid_execution_command_runner">Invalid execution command runner to TermuxService: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_runner">Unsupported execution command runner to TermuxService: `%1$s`</string>
     <string name="error_termux_service_unsupported_execution_command_shell_create_mode">Unsupported execution command shell create mode to TermuxService: `%1$s`</string>
@@ -114,7 +103,7 @@
 
 
 
-    <!-- Termux RunCommandService -->
+    
     <string name="error_run_command_service_invalid_intent_action">Invalid intent action to RunCommandService: `%1$s`</string>
     <string name="error_run_command_service_invalid_execution_command_runner">Invalid execution command runner to RunCommandService: `%1$s`</string>
     <string name="error_run_command_service_mandatory_extra_missing">Mandatory extra missing to RunCommandService: \"%1$s\"</string>
@@ -122,66 +111,66 @@
 
 
 
-    <!-- Termux File Receiver -->
+    
     <string name="title_file_received">Save file in ~/downloads/</string>
     <string name="action_file_received_edit">Edit</string>
     <string name="action_file_received_open_directory">Open directory</string>
 
 
 
-    <!-- Miscellaneous -->
+    
     <string name="error_termux_service_start_failed_general">Failed to start TermuxService. Check logcat for exception message.</string>
     <string name="error_termux_service_start_failed_bg">Failed to start TermuxService while app is in background due to android bg restrictions.</string>
 
 
 
-    <!-- Termux Settings -->
-    <string name="title_activity_termux_settings">&TERMUX_APP_NAME; Settings</string>
+    
+    <string name="title_activity_termux_settings">Termux Settings</string>
 
-    <!-- Termux App Preferences -->
-    <string name="termux_preferences_title">&TERMUX_APP_NAME;</string>
-    <string name="termux_preferences_summary">Preferences for &TERMUX_APP_NAME; app</string>
+    
+    <string name="termux_preferences_title">Termux</string>
+    <string name="termux_preferences_summary">Preferences for Termux app</string>
 
-        <!-- Debugging Preferences -->
+        
         <string name="termux_debugging_preferences_title">Debugging</string>
         <string name="termux_debugging_preferences_summary">Preferences for debugging</string>
 
-            <!-- Logging Category -->
+            
             <string name="termux_logging_header">Logging</string>
 
-                <!-- Log Level -->
+                
                 <string name="termux_log_level_title">Log Level</string>
 
-                <!-- Terminal View Key Logging -->
+                
                 <string name="termux_terminal_view_key_logging_enabled_title">Terminal View Key Logging</string>
                 <string name="termux_terminal_view_key_logging_enabled_off">Logs will not have entries for terminal view keys. (Default)</string>
                 <string name="termux_terminal_view_key_logging_enabled_on">Logcat logs will have entries for terminal view keys.
                     These are very verbose and should be disabled under normal circumstances or will cause performance issues.</string>
 
-                <!-- Plugin Error Notifications -->
+                
                 <string name="termux_plugin_error_notifications_enabled_title">Plugin Error Notifications</string>
                 <string name="termux_plugin_error_notifications_enabled_off">Disable flashes and notifications for plugin errors.</string>
                 <string name="termux_plugin_error_notifications_enabled_on">Show flashes and notifications for plugin errors. (Default)</string>
 
-                <!-- Crash Report Notifications -->
+                
                 <string name="termux_crash_report_notifications_enabled_title">Crash Report Notifications</string>
                 <string name="termux_crash_report_notifications_enabled_off">Disable notifications for crash reports.</string>
                 <string name="termux_crash_report_notifications_enabled_on">Show notifications for crash reports. (Default)</string>
 
 
-        <!-- Terminal IO Preferences -->
+        
         <string name="termux_terminal_io_preferences_title">Terminal I/O</string>
         <string name="termux_terminal_io_preferences_summary">Preferences for terminal I/O</string>
 
-            <!-- Keyboard Category -->
+            
             <string name="termux_keyboard_header">Keyboard</string>
 
-                <!-- Soft Keyboard -->
+                
                 <string name="termux_soft_keyboard_enabled_title">Soft Keyboard Enabled</string>
                 <string name="termux_soft_keyboard_enabled_off">Soft keyboard will be disabled.</string>
                 <string name="termux_soft_keyboard_enabled_on">Soft keyboard will be enabled. (Default)</string>
 
-                <!-- Soft Keyboard Only If No Hardware-->
+                
                 <string name="termux_soft_keyboard_enabled_only_if_no_hardware_title">Soft Keyboard Only If No Hardware</string>
                 <string name="termux_soft_keyboard_enabled_only_if_no_hardware_off">Soft keyboard will be enabled even if
                     hardware keyboard is connected. (Default)</string>
@@ -189,14 +178,14 @@
                     no hardware keyboard is connected.</string>
 
 
-        <!-- Terminal View Preferences -->
+        
         <string name="termux_terminal_view_preferences_title">Terminal View</string>
         <string name="termux_terminal_view_preferences_summary">Preferences for terminal view</string>
 
-            <!-- View Category -->
+            
             <string name="termux_terminal_view_view_header">View</string>
 
-                <!-- Terminal View Margin Adjustment -->
+                
                 <string name="termux_terminal_view_terminal_margin_adjustment_title">Terminal Margin Adjustment</string>
                 <string name="termux_terminal_view_terminal_margin_adjustment_off">Terminal margin adjustment will be disabled.</string>
                 <string name="termux_terminal_view_terminal_margin_adjustment_on">Terminal margin adjustment will be enabled.
@@ -205,34 +194,368 @@
 
 
 
-    <!-- Termux:API App Preferences -->
-    <string name="termux_api_preferences_title">&TERMUX_API_APP_NAME;</string>
-    <string name="termux_api_preferences_summary">Preferences for &TERMUX_API_APP_NAME; app</string>
+    
+    <string name="termux_api_preferences_title">Termux:API</string>
+    <string name="termux_api_preferences_summary">Preferences for Termux:API app</string>
 
 
 
-    <!-- Termux:Float App Preferences -->
-    <string name="termux_float_preferences_title">&TERMUX_FLOAT_APP_NAME;</string>
-    <string name="termux_float_preferences_summary">Preferences for &TERMUX_FLOAT_APP_NAME; app</string>
+    
+    <string name="termux_float_preferences_title">Termux:Float</string>
+    <string name="termux_float_preferences_summary">Preferences for Termux:Float app</string>
 
 
 
-    <!-- Termux:Tasker App Preferences -->
-    <string name="termux_tasker_preferences_title">&TERMUX_TASKER_APP_NAME;</string>
-    <string name="termux_tasker_preferences_summary">Preferences for &TERMUX_TASKER_APP_NAME; app</string>
+    
+    <string name="termux_tasker_preferences_title">Termux:Tasker</string>
+    <string name="termux_tasker_preferences_summary">Preferences for Termux:Tasker app</string>
 
 
 
-    <!-- Termux:Widget App Preferences -->
-    <string name="termux_widget_preferences_title">&TERMUX_WIDGET_APP_NAME;</string>
-    <string name="termux_widget_preferences_summary">Preferences for &TERMUX_WIDGET_APP_NAME; app</string>
+    
+    <string name="termux_widget_preferences_title">Termux:Widget</string>
+    <string name="termux_widget_preferences_summary">Preferences for Termux:Widget app</string>
 
 
 
-    <!-- About Preference -->
+    
     <string name="about_preference_title">About</string>
 
-    <!-- Donate Preference -->
+    
     <string name="donate_preference_title">Donate</string>
 
-</resources>
+<string name="abc_action_bar_home_description">Navigate home</string>
+    <string name="abc_action_bar_up_description">Navigate up</string>
+    <string name="abc_action_menu_overflow_description">More options</string>
+    <string name="abc_action_mode_done">Done</string>
+    <string name="abc_activity_chooser_view_see_all">See all</string>
+    <string name="abc_activitychooserview_choose_application">Choose an app</string>
+    <string name="abc_capital_off">OFF</string>
+    <string name="abc_capital_on">ON</string>
+    <string name="abc_menu_alt_shortcut_label">Alt+</string>
+    <string name="abc_menu_ctrl_shortcut_label">Ctrl+</string>
+    <string name="abc_menu_delete_shortcut_label">delete</string>
+    <string name="abc_menu_enter_shortcut_label">enter</string>
+    <string name="abc_menu_function_shortcut_label">Function+</string>
+    <string name="abc_menu_meta_shortcut_label">Meta+</string>
+    <string name="abc_menu_shift_shortcut_label">Shift+</string>
+    <string name="abc_menu_space_shortcut_label">space</string>
+    <string name="abc_menu_sym_shortcut_label">Sym+</string>
+    <string name="abc_prepend_shortcut_label">Menu+</string>
+    <string name="abc_search_hint">Search…</string>
+    <string name="abc_searchview_description_clear">Clear query</string>
+    <string name="abc_searchview_description_query">Search query</string>
+    <string name="abc_searchview_description_search">Search</string>
+    <string name="abc_searchview_description_submit">Submit query</string>
+    <string name="abc_searchview_description_voice">Voice search</string>
+    <string name="abc_shareactionprovider_share_with">Share with</string>
+    <string name="abc_shareactionprovider_share_with_application">Share with %s</string>
+    <string name="abc_toolbar_collapse_description">Collapse</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_disable_launcher_icon">Disable Launcher Icon</string>
+    <string name="action_enable_launcher_icon">Enable Launcher Icon</string>
+    <string name="action_no">No</string>
+    <string name="action_save_to_file">Save To File</string>
+    <string name="action_share">Share</string>
+    <string name="action_yes">Yes</string>
+    <string name="androidx_startup">androidx.startup</string>
+    <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="appearance_accent">Accent Color</string>
+    <string name="appearance_font_size">Font Size Scale</string>
+    <string name="appearance_language">App Language</string>
+    <string name="appearance_reduce_anim">Reduce Animations</string>
+    <string name="appearance_theme">Theme</string>
+    <string name="appearance_title">Appearance</string>
+    <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+    <string name="bottomsheet_action_collapse">Collapse the bottom sheet</string>
+    <string name="bottomsheet_action_expand">Expand the bottom sheet</string>
+    <string name="bottomsheet_action_expand_halfway">Expand halfway</string>
+    <string name="bottomsheet_drag_handle_clicked">Drag handle double-tapped</string>
+    <string name="bottomsheet_drag_handle_content_description">Drag handle</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_no">No</string>
+    <string name="btn_play">▶ PLAY</string>
+    <string name="btn_run">RUN</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_yes">Yes</string>
+    <string name="call_notification_answer_action">Answer</string>
+    <string name="call_notification_answer_video_action">Video</string>
+    <string name="call_notification_decline_action">Decline</string>
+    <string name="call_notification_hang_up_action">Hang Up</string>
+    <string name="call_notification_incoming_text">Incoming call</string>
+    <string name="call_notification_ongoing_text">Ongoing call</string>
+    <string name="call_notification_screening_text">Screening an incoming call</string>
+    <string name="character_counter_content_description">Characters entered %1$d of %2$d</string>
+    <string name="character_counter_overflowed_content_description">Character limit exceeded %1$d of %2$d</string>
+    <string name="character_counter_pattern">%1$d/%2$d</string>
+    <string name="clear_text_end_icon_content_description">Clear text</string>
+    <string name="cmd_storage">Setup Storage</string>
+    <string name="cmd_sysinfo">System Info</string>
+    <string name="cmd_update">Update Packages</string>
+    <string name="copy">Copy</string>
+    <string name="copy_text">Copy</string>
+    <string name="delete_env_message">Do you want to delete the %s environment?</string>
+    <string name="delete_env_title">Delete Environment</string>
+    <string name="donation_description">Thank you for using Termux Modern! If you enjoy this app and would like to support its ongoing development, you can donate via QRIS below. Any support, big or small, is deeply appreciated! ❤️</string>
+    <string name="donation_dialog_subtitle">Help Keep the Project Growing</string>
+    <string name="donation_dialog_title">Support Termux Modern</string>
+    <string name="donation_scan_hint">Scan QRIS with GoPay, OVO, DANA, ShopeePay, BCA, or any mobile banking app</string>
+    <string name="env_available">AVAILABLE</string>
+    <string name="env_install">INSTALL</string>
+    <string name="env_installed">✓ INSTALLED</string>
+    <string name="env_open">▶ OPEN</string>
+    <string name="env_refresh">🔄 Refresh</string>
+    <string name="env_title">Linux Distributions</string>
+    <string name="error_a11y_label">Error: invalid</string>
+    <string name="error_allow_external_apps_ungranted">%1$s requires `allow-external-apps` property to be set to `true` in `%2$s` file.</string>
+    <string name="error_app_not_installed_or_disabled_warning">The %1$s (%2$s) app is not installed or is disabled.</string>
+    <string name="error_attempted_to_ask_for_permissions_not_requested">Attempted to ask for permissions that have not been requested in app manifest: %1$s</string>
+    <string name="error_attempted_to_check_for_permissions_not_requested">Attempted to check for permissions that have not been requested in app manifest: %1$s</string>
+    <string name="error_disable_component_failed">Failed to enable %1$s/%2$s component</string>
+    <string name="error_display_over_other_apps_permission_not_granted">%1$s requires \"Display over other apps\" permission to start activities and services from background on Android &gt;= 10. Grants it from Android Settings -&gt; Apps -&gt; %1$s -&gt; Advanced -&gt; Draw over other apps. The permission name may be different on different devices, like on Xiaomi, its called \"Display pop-up windows while running in the background\", check https://dontkillmyapp.com for device specific issues.</string>
+    <string name="error_enable_component_failed">Failed to enable %1$s/%2$s component</string>
+    <string name="error_exception_received_while_executing_app_shell_command">"Exception received while to executing \"%1$s\" app shell command.
+Exception: %2$s"</string>
+    <string name="error_exception_received_while_executing_termux_session_command">"Exception received while to executing \"%1$s\" termux session command.
+Exception: %2$s"</string>
+    <string name="error_executable_unset">Executable not set \"%1$s\" for shell command</string>
+    <string name="error_execution_cancelled">Execution has been cancelled since execution service is being killed</string>
+    <string name="error_failed_to_execute_app_shell_command">Failed to execute \"%1$s\" app shell command</string>
+    <string name="error_failed_to_execute_termux_session_command">Failed to execute \"%1$s\" termux session command</string>
+    <string name="error_failed_to_request_permissions">Failed to request permissions with request code %1$d: %2$s</string>
+    <string name="error_get_component_state_failed">Failed to get %1$s/%2$s component state</string>
+    <string name="error_get_package_context_failed_help_url_message">Check %1$s for more details.</string>
+    <string name="error_get_package_context_failed_message">Failed to get package context for the \"%1$s\" package. This may be because the app package is not installed or it has different APK signature from the current app.</string>
+    <string name="error_get_package_context_failed_title">Failed To Get Package Context</string>
+    <string name="error_has_not_requested_legacy_external_storage">The \"%1$s\" package is targeting targetSdkVersion %2$d and is running on android sdk %3$d but has not set requestLegacyExternalStorage to true in app manifest</string>
+    <string name="error_icon_content_description">Error</string>
+    <string name="error_sending_sigkill_to_process">Sending SIGKILL to process on user request or because android is killing the execution service</string>
+    <string name="error_termux_app_package_context_not_accessible">The Termux GUI app (package context) is not accessible.</string>
+    <string name="error_termux_prefix_dir_path_not_accessible">The Termux GUI app $PREFIX directory is not accessible by the %1$s app. This may be because you have not installed or setup Termux GUI app or Termux GUI app and %1$s app both have different APK signatures because you have managed to install both apps from different sources. It may also be because Termux GUI $PREFIX directory \"/data/data/com.termux/files/usr\" does not exist or does not have read, write and execute permissions.</string>
+    <string name="expand_button_title">Advanced</string>
+    <string name="exposed_dropdown_menu_content_description">Show dropdown menu</string>
+    <string name="fab_transformation_scrim_behavior">com.google.android.material.transformation.FabTransformationScrimBehavior</string>
+    <string name="fab_transformation_sheet_behavior">com.google.android.material.transformation.FabTransformationSheetBehavior</string>
+    <string name="hide_bottom_view_on_scroll_behavior">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
+    <string name="home_browse_distros">Browse &amp; Install Distros</string>
+    <string name="home_env_count">%d Environments</string>
+    <string name="home_my_linux_env">My Linux Environments</string>
+    <string name="home_no_env">No Linux environments installed yet</string>
+    <string name="home_quick_commands">⚡ Quick Commands</string>
+    <string name="home_scan_refresh">🔄 Refresh</string>
+    <string name="home_subtitle">Ready • Local Environment</string>
+    <string name="home_title">Dashboard</string>
+    <string name="icon_content_description">Dialog Icon</string>
+    <string name="item_view_role_description">Tab</string>
+    <string name="log_level_debug">Debug</string>
+    <string name="log_level_normal">Normal</string>
+    <string name="log_level_off">Off</string>
+    <string name="log_level_title">Log Level</string>
+    <string name="log_level_unknown">*Unknown*</string>
+    <string name="log_level_value">Logcat log level set to \"%1$s\"</string>
+    <string name="log_level_verbose">Verbose</string>
+    <string name="m3_exceed_max_badge_text_suffix">%1$s%2$s</string>
+    <string name="m3_ref_typeface_brand_medium">sans-serif-medium</string>
+    <string name="m3_ref_typeface_brand_regular">sans-serif</string>
+    <string name="m3_ref_typeface_plain_medium">sans-serif-medium</string>
+    <string name="m3_ref_typeface_plain_regular">sans-serif</string>
+    <string name="m3_sys_motion_easing_emphasized">path(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)</string>
+    <string name="m3_sys_motion_easing_emphasized_accelerate">cubic-bezier(0.3, 0, 0.8, 0.2)</string>
+    <string name="m3_sys_motion_easing_emphasized_decelerate">cubic-bezier(0.1, 0.7, 0.1, 1)</string>
+    <string name="m3_sys_motion_easing_emphasized_path_data">M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1</string>
+    <string name="m3_sys_motion_easing_legacy">cubic-bezier(0.4, 0, 0.2, 1)</string>
+    <string name="m3_sys_motion_easing_legacy_accelerate">cubic-bezier(0.4, 0, 1, 1)</string>
+    <string name="m3_sys_motion_easing_legacy_decelerate">cubic-bezier(0, 0, 0.2, 1)</string>
+    <string name="m3_sys_motion_easing_linear">cubic-bezier(0, 0, 1, 1)</string>
+    <string name="m3_sys_motion_easing_standard">cubic-bezier(0.2, 0, 0, 1)</string>
+    <string name="m3_sys_motion_easing_standard_accelerate">cubic-bezier(0.3, 0, 1, 1)</string>
+    <string name="m3_sys_motion_easing_standard_decelerate">cubic-bezier(0, 0, 0, 1)</string>
+    <string name="material_clock_display_divider">:</string>
+    <string name="material_clock_toggle_content_description">Select AM or PM</string>
+    <string name="material_hour_24h_suffix">%1$s hours</string>
+    <string name="material_hour_selection">Select hour</string>
+    <string name="material_hour_suffix">"%1$s o'clock"</string>
+    <string name="material_minute_selection">Select minutes</string>
+    <string name="material_minute_suffix">%1$s minutes</string>
+    <string name="material_motion_easing_accelerated">cubic-bezier(0.4, 0.0, 1.0, 1.0)</string>
+    <string name="material_motion_easing_decelerated">cubic-bezier(0.0, 0.0, 0.2, 1.0)</string>
+    <string name="material_motion_easing_emphasized">path(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)</string>
+    <string name="material_motion_easing_linear">cubic-bezier(0.0, 0.0, 1.0, 1.0)</string>
+    <string name="material_motion_easing_standard">cubic-bezier(0.4, 0.0, 0.2, 1.0)</string>
+    <string name="material_slider_range_end">Range end</string>
+    <string name="material_slider_range_start">Range start</string>
+    <string name="material_slider_value">Value</string>
+    <string name="material_timepicker_am">AM</string>
+    <string name="material_timepicker_clock_mode_description">Switch to clock mode for the time input.</string>
+    <string name="material_timepicker_hour">Hour</string>
+    <string name="material_timepicker_minute">Minute</string>
+    <string name="material_timepicker_pm">PM</string>
+    <string name="material_timepicker_select_time">Select time</string>
+    <string name="material_timepicker_text_input_mode_description">Switch to text input mode for the time input.</string>
+    <string name="message_sudo_please_grant_permissions">Please grant requested permission(s)</string>
+    <string name="msg_directory_absolute_path">%1$s Directory Absolute Path: \"%2$s\"</string>
+    <string name="msg_disabling_launcher_icon">Disabling %1$s app launcher icon</string>
+    <string name="msg_enabling_launcher_icon">Enabling %1$s app launcher icon</string>
+    <string name="msg_file_saved_successfully">The %1$s file saved successfully at \"%2$s\"</string>
+    <string name="msg_report_issue">"If you want to report this issue, then copy its text from the options menu (3-dots on top right) and post an issue on one of the following links. 
+
+If you are posting a Termux app crash report, then please provide details on what you were doing that caused the crash and how to reproduce it, if possible. 
+
+If you are posting an issue on GitHub, then post it in the repository at which the report belongs at. Issues opened or emails sent with **(partial) screenshots** instead of copied text or a file of this report **will likely be automatically closed/deleted**. You may optionally remove any device specific info that you consider private or don't want to share or that is not relevant to the issue. 
+
+We do not provide support for any hacking related tools/scripts. Any questions asked about them over email, on GitHub or other official termux community forums **will likely be automatically closed/deleted** and may even result in **temporary or permanent** ban. Check %1$s/wiki/Hacking for details."</string>
+    <string name="msg_report_truncated">"**Report Truncated**
+
+Report is too large to view here. Use `Save To File` option from options menu (3-dots on top right) and view it in an external text editor app.
+
+##
+
+"</string>
+    <string name="msg_requires_dump_and_package_usage_stats_permissions">Requires `DUMP` and `PACKAGE_USAGE_STATS` permission</string>
+    <string name="msg_storage_permission_granted_on_request">The storage permission granted by user on request</string>
+    <string name="msg_storage_permission_not_granted">The storage permission not granted.</string>
+    <string name="msg_storage_permission_not_granted_on_request">The storage permission not granted by user on request</string>
+    <string name="msg_termux_app_required_by_app">The Termux GUI is required by the %1$s app to run termux commands.</string>
+    <string name="mtrl_badge_numberless_content_description">New notification</string>
+    <string name="mtrl_checkbox_button_icon_path_checked">M14,18.2 11.4,15.6 10,17 14,21 22,13 20.6,11.6z</string>
+    <string name="mtrl_checkbox_button_icon_path_group_name">icon</string>
+    <string name="mtrl_checkbox_button_icon_path_indeterminate">M13.4,15 11,15 11,17 13.4,17 21,17 21,15z</string>
+    <string name="mtrl_checkbox_button_icon_path_name">icon path</string>
+    <string name="mtrl_checkbox_button_path_checked">M23,7H9C7.9,7,7,7.9,7,9v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V9C25,7.9,24.1,7,23,7z</string>
+    <string name="mtrl_checkbox_button_path_group_name">button</string>
+    <string name="mtrl_checkbox_button_path_name">button path</string>
+    <string name="mtrl_checkbox_button_path_unchecked">M23,7H9C7.9,7,7,7.9,7,9v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V9C25,7.9,24.1,7,23,7z M23,23H9V9h14V23z</string>
+    <string name="mtrl_checkbox_state_description_checked">Checked</string>
+    <string name="mtrl_checkbox_state_description_indeterminate">Partially checked</string>
+    <string name="mtrl_checkbox_state_description_unchecked">Not checked</string>
+    <string name="mtrl_chip_close_icon_content_description">Remove %1$s</string>
+    <string name="mtrl_exceed_max_badge_number_content_description">More than %1$d new notifications</string>
+    <string name="mtrl_exceed_max_badge_number_suffix">%1$d%2$s</string>
+    <string name="mtrl_picker_a11y_next_month">Change to next month</string>
+    <string name="mtrl_picker_a11y_prev_month">Change to previous month</string>
+    <string name="mtrl_picker_announce_current_range_selection">Start date selection: %1$s – End date selection: %2$s</string>
+    <string name="mtrl_picker_announce_current_selection">Current selection: %1$s</string>
+    <string name="mtrl_picker_announce_current_selection_none">none</string>
+    <string name="mtrl_picker_cancel">Cancel</string>
+    <string name="mtrl_picker_confirm">OK</string>
+    <string name="mtrl_picker_date_header_selected">%1$s</string>
+    <string name="mtrl_picker_date_header_title">Select Date</string>
+    <string name="mtrl_picker_date_header_unselected">Selected date</string>
+    <string name="mtrl_picker_day_of_week_column_header">%1$s</string>
+    <string name="mtrl_picker_end_date_description">End date %1$s</string>
+    <string name="mtrl_picker_invalid_format">Invalid format.</string>
+    <string name="mtrl_picker_invalid_format_example">Example: %1$s</string>
+    <string name="mtrl_picker_invalid_format_use">Use: %1$s</string>
+    <string name="mtrl_picker_invalid_range">Invalid range.</string>
+    <string name="mtrl_picker_navigate_to_current_year_description">Navigate to current year %1$d</string>
+    <string name="mtrl_picker_navigate_to_year_description">Navigate to year %1$d</string>
+    <string name="mtrl_picker_out_of_range">Out of range: %1$s</string>
+    <string name="mtrl_picker_range_header_only_end_selected">Start date – %1$s</string>
+    <string name="mtrl_picker_range_header_only_start_selected">%1$s – End date</string>
+    <string name="mtrl_picker_range_header_selected">%1$s – %2$s</string>
+    <string name="mtrl_picker_range_header_title">Select Range</string>
+    <string name="mtrl_picker_range_header_unselected">Start date – End date</string>
+    <string name="mtrl_picker_save">Save</string>
+    <string name="mtrl_picker_start_date_description">Start date %1$s</string>
+    <string name="mtrl_picker_text_input_date_hint">Date</string>
+    <string name="mtrl_picker_text_input_date_range_end_hint">End date</string>
+    <string name="mtrl_picker_text_input_date_range_start_hint">Start date</string>
+    <string name="mtrl_picker_text_input_day_abbr">d</string>
+    <string name="mtrl_picker_text_input_month_abbr">m</string>
+    <string name="mtrl_picker_text_input_year_abbr">y</string>
+    <string name="mtrl_picker_today_description">Today %1$s</string>
+    <string name="mtrl_picker_toggle_to_calendar_input_mode">Switch to calendar input mode</string>
+    <string name="mtrl_picker_toggle_to_day_selection">Tap to switch to Calendar view</string>
+    <string name="mtrl_picker_toggle_to_text_input_mode">Switch to text input mode</string>
+    <string name="mtrl_picker_toggle_to_year_selection">Tap to switch to year view</string>
+    <string name="mtrl_switch_thumb_group_name">circle_group</string>
+    <string name="mtrl_switch_thumb_path_checked">M4,16 A12,12 0 0,1 16,4 H16 A12,12 0 0,1 16,28 H16 A12,12 0 0,1 4,16</string>
+    <string name="mtrl_switch_thumb_path_morphing">M0,16 A11,11 0 0,1 11,5 H21 A11,11 0 0,1 21,27 H11 A11,11 0 0,1 0,16</string>
+    <string name="mtrl_switch_thumb_path_name">circle</string>
+    <string name="mtrl_switch_thumb_path_pressed">M2,16 A14,14 0 0,1 16,2 H16 A14,14 0 0,1 16,30 H16 A14,14 0 0,1 2,16</string>
+    <string name="mtrl_switch_thumb_path_unchecked">M8,16 A8,8 0 0,1 16,8 H16 A8,8 0 0,1 16,24 H16 A8,8 0 0,1 8,16</string>
+    <string name="mtrl_switch_track_decoration_path">M1,16 A15,15 0 0,1 16,1 H36 A15,15 0 0,1 36,31 H16 A15,15 0 0,1 1,16</string>
+    <string name="mtrl_switch_track_path">M0,16 A16,16 0 0,1 16,0 H36 A16,16 0 0,1 36,32 H16 A16,16 0 0,1 0,16</string>
+    <string name="mtrl_timepicker_cancel">Cancel</string>
+    <string name="mtrl_timepicker_confirm">OK</string>
+    <string name="nav_classic">Terminal</string>
+    <string name="nav_environments">Distributions</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_saved_tools">Saved Tools</string>
+    <string name="nav_settings">Settings</string>
+    <string name="not_set">Not set</string>
+    <string name="password_toggle_content_description">Show password</string>
+    <string name="paste_text">Paste</string>
+    <string name="path_password_eye">M12,4.5C7,4.5 2.73,7.61 1,12c1.73,4.39 6,7.5 11,7.5s9.27,-3.11 11,-7.5c-1.73,-4.39 -6,-7.5 -11,-7.5zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3 3,-1.34 3,-3 -1.34,-3 -3,-3z</string>
+    <string name="path_password_eye_mask_strike_through">M2,4.27 L19.73,22 L22.27,19.46 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="path_password_eye_mask_visible">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="path_password_strike_through">M3.27,4.27 L19.74,20.74</string>
+    <string name="preference_copied">\"%1$s\" copied to clipboard.</string>
+    <string name="saved_tools_empty">No saved tools yet</string>
+    <string name="saved_tools_new">+ NEW TOOL</string>
+    <string name="saved_tools_title">Saved Tools</string>
+    <string name="search_menu_title">Search</string>
+    <string name="searchbar_scrolling_view_behavior">com.google.android.material.search.SearchBar$ScrollingViewBehavior</string>
+    <string name="searchview_clear_text_content_description">Clear text</string>
+    <string name="searchview_navigation_content_description">Back</string>
+    <string name="setting_launcher_icon_enabled_off">Launcher Icon will be disabled.</string>
+    <string name="setting_launcher_icon_enabled_on">Launcher Icon will be enabled. (Default)</string>
+    <string name="setting_launcher_icon_title">Launcher Icon Enabled</string>
+    <string name="settings_about_sub">v0.118.1-modern, Open Source licenses, update checks</string>
+    <string name="settings_about_title">About Termux Modern</string>
+    <string name="settings_adv_sub">Developer mode, runtime logs, reset settings</string>
+    <string name="settings_adv_title">Advanced &amp; Diagnostics</string>
+    <string name="settings_appearance">APPEARANCE</string>
+    <string name="settings_appearance_sub">Theme, accent colors, interface language and scaling</string>
+    <string name="settings_appearance_title">Appearance</string>
+    <string name="settings_dashboard_tools">DASHBOARD &amp; TOOLS</string>
+    <string name="settings_data_system">DATA &amp; SYSTEM</string>
+    <string name="settings_donation_sub">Support project and developer via QRIS</string>
+    <string name="settings_donation_title">Support &amp; Donation</string>
+    <string name="settings_env_sub">Default Linux distro, container detection, working directories</string>
+    <string name="settings_env_title">Linux Environments</string>
+    <string name="settings_extra_keys_sub">Keyboard toolbar buttons, shortcuts and quick layout</string>
+    <string name="settings_extra_keys_title">Extra Keys</string>
+    <string name="settings_home_sub">Card sizes, toggle sections (Favorites, Distros, Tools)</string>
+    <string name="settings_home_title">Home Dashboard Layout</string>
+    <string name="settings_linux">LINUX</string>
+    <string name="settings_ql_sub">Manage saved commands, export/import JSON workflows</string>
+    <string name="settings_ql_title">Quick Launch &amp; Tools</string>
+    <string name="settings_sessions_sub">Startup restore, default new session target, split modes</string>
+    <string name="settings_sessions_title">Terminal Sessions</string>
+    <string name="settings_storage_sub">Disk usage, clear shell history, backup &amp; restore JSON</string>
+    <string name="settings_storage_title">Storage &amp; Data</string>
+    <string name="settings_subtitle">Customize terminal, environment, appearance &amp; system</string>
+    <string name="settings_term_sub">Font size, color scheme, cursor style, scrollback buffer</string>
+    <string name="settings_term_title">Terminal Preferences</string>
+    <string name="settings_terminal">TERMINAL</string>
+    <string name="settings_themes_sub">Catppuccin, Dracula, Tokyo Night, Nord, Cyberpunk, AMOLED, etc.</string>
+    <string name="settings_themes_title">Themes &amp; Color Schemes</string>
+    <string name="settings_title">Settings</string>
+    <string name="side_sheet_accessibility_pane_title">Side Sheet</string>
+    <string name="side_sheet_behavior">com.google.android.material.sidesheet.SideSheetBehavior</string>
+    <string name="status_bar_notification_info_overflow">999+</string>
+    <string name="summary_collapsed_preference_list">%1$s, %2$s</string>
+    <string name="text_selection_more">More…</string>
+    <string name="title_open_url_with">Open URL With</string>
+    <string name="title_report_text">Report Text</string>
+    <string name="title_share_with">Share With</string>
+    <string name="toast_appearance_saved">Appearance settings saved</string>
+    <string name="toast_distro_refreshed">Distro list refreshed</string>
+    <string name="toast_env_saved">Environment settings saved</string>
+    <string name="toast_scan_complete">Scan complete: %d installed environment(s) found</string>
+    <string name="toast_terminal_saved">Terminal settings saved &amp; theme applied</string>
+    <string name="v7_preference_off">OFF</string>
+    <string name="v7_preference_on">ON</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_delete_session">Delete Session</string>
+    <string name="donate_qris_summary">Tap to view and save QRIS code to gallery</string>
+    <string name="donate_qris_title">QRIS Donation</string>
+    <string name="donate_saweria_summary">https://saweria.co/irnhakim</string>
+    <string name="donate_saweria_title">Saweria Donation</string>
+    <string name="msg_confirm_delete_session">Terminate and close session %s?</string>
+    <string name="notification_action_open_terminal">Open Terminal</string>
+    <string name="title_delete_session">Close Session</string>
+    </resources>

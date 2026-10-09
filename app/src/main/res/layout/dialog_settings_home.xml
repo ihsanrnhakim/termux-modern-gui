@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/modern_card_bg" android:padding="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="20.0sp" android:textColor="@color/modern_text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" android:text="Home Dashboard Layout" android:fontFamily="sans-serif-black" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip">
+        <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Show Favorites Section" android:layout_weight="1.0" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_show_favorites" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip">
+        <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Show Linux Distros Section" android:layout_weight="1.0" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_show_linux_distros" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dip">
+        <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Show Saved Tools Section" android:layout_weight="1.0" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_show_saved_tools" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dashboard Card Size" />
+    <Spinner android:id="@id/spinner_card_size" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginBottom="20.0dip" />
+    <Button android:textColor="#ff0d1117" android:id="@id/btn_save" android:layout_width="fill_parent" android:layout_height="50.0dip" android:text="Save Home Layout" android:backgroundTint="@color/modern_accent" />
+</LinearLayout>

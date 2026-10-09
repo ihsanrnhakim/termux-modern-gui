@@ -57,12 +57,22 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
             return sessionRowView;
         }
 
-        boolean shouldEnableDarkTheme = ThemeUtils.shouldEnableDarkTheme(mActivity, NightMode.getAppNightMode().getName());
+        com.termux.app.ui.theme.AppUiTheme theme = com.termux.app.ui.theme.AppThemeManager.INSTANCE.getActiveTheme(mActivity);
+        int accent = theme.getPrimaryAccent();
+        TerminalSession currentSession = mActivity.getCurrentSession();
+        boolean isCurrent = (currentSession != null && currentSession.equals(sessionAtRow));
+        float density = mActivity.getResources().getDisplayMetrics().density;
 
-        if (shouldEnableDarkTheme) {
-            sessionTitleView.setBackground(
-                ContextCompat.getDrawable(mActivity, R.drawable.session_background_black_selected)
-            );
+        if (isCurrent) {
+            android.graphics.drawable.GradientDrawable activeGd = new android.graphics.drawable.GradientDrawable();
+            activeGd.setCornerRadius(density * 8.0f);
+            activeGd.setColor(Color.argb(45, Color.red(accent), Color.green(accent), Color.blue(accent)));
+            activeGd.setStroke((int) (density * 1.5f), accent);
+            sessionRowView.setBackground(activeGd);
+            sessionTitleView.setBackground(null);
+        } else {
+            sessionRowView.setBackground(null);
+            sessionTitleView.setBackground(null);
         }
 
         String name = sessionAtRow.mSessionName;
@@ -79,16 +89,29 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
 
         sessionTitleView.setText(fullSessionTitleStyled);
 
+        View sessionDotView = sessionRowView.findViewById(R.id.drawer_session_dot);
+        View deleteButton = sessionRowView.findViewById(R.id.btn_drawer_session_delete);
+
         boolean sessionRunning = sessionAtRow.isRunning();
+
+        if (sessionDotView != null) {
+            int dotColor = sessionRunning ? (isCurrent ? accent : Color.argb(180, Color.red(accent), Color.green(accent), Color.blue(accent))) : Color.parseColor("#FF5370");
+            sessionDotView.setBackgroundTintList(android.content.res.ColorStateList.valueOf(dotColor));
+        }
+
+        if (deleteButton instanceof android.widget.ImageView) {
+            ((android.widget.ImageView) deleteButton).setImageTintList(android.content.res.ColorStateList.valueOf(theme.getTextSecondary()));
+            deleteButton.setOnClickListener(v -> {
+                mActivity.getTermuxTerminalSessionClient().deleteSession(sessionAtRow);
+            });
+        }
 
         if (sessionRunning) {
             sessionTitleView.setPaintFlags(sessionTitleView.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
         } else {
             sessionTitleView.setPaintFlags(sessionTitleView.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         }
-        int defaultColor = shouldEnableDarkTheme ? Color.WHITE : Color.BLACK;
-        int color = sessionRunning || sessionAtRow.getExitStatus() == 0 ? defaultColor : Color.RED;
-        sessionTitleView.setTextColor(color);
+        sessionTitleView.setTextColor(isCurrent ? accent : theme.getTextSecondary());
         return sessionRowView;
     }
 

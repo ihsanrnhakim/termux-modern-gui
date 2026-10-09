@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView android:id="@id/card_session_item" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" app:cardBackgroundColor="#ff24273a" app:cardCornerRadius="10.0dip" app:cardElevation="0.0dip" app:strokeColor="#ff363a4f" app:strokeWidth="1.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/iv_session_icon" android:layout_width="32.0dip" android:layout_height="32.0dip" android:src="@drawable/ic_terminal" android:contentDescription="Session" android:layout_marginEnd="12.0dip" app:tint="#ff89b4fa" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffcdd6f4" android:id="@id/tv_session_number_and_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="[1] Terminal Session" />
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#ffa6e3a1" android:id="@id/tv_session_badge_active" android:background="@drawable/badge_running_bg" android:paddingLeft="6.0dip" android:paddingTop="2.0dip" android:paddingRight="6.0dip" android:paddingBottom="2.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ACTIVE" android:layout_marginStart="8.0dip" />
+            </LinearLayout>
+            <TextView android:textSize="12.0sp" android:textColor="#ffa6adc8" android:ellipsize="middle" android:id="@id/tv_session_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="~" android:singleLine="true" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ff89b4fa" android:id="@id/btn_switch_session" android:paddingLeft="8.0dip" android:paddingRight="8.0dip" android:layout_width="wrap_content" android:layout_height="36.0dip" android:text="OPEN" style="@style/Widget.MaterialComponents.Button.TextButton" />
+        <ImageButton android:id="@id/btn_kill_session" android:background="?selectableItemBackgroundBorderless" android:layout_width="36.0dip" android:layout_height="36.0dip" android:src="@drawable/ic_close" android:contentDescription="Close Session" android:layout_marginStart="4.0dip" app:tint="#fff38ba8" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

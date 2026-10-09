@@ -22,7 +22,18 @@ import org.json.JSONException;
 
 public class TermuxTerminalExtraKeys extends TerminalExtraKeys {
 
+    public static final String TERMIUS_SINGLE_ROW_EXTRA_KEYS =
+        "[['ESC','TAB','ALT','CTRL','LEFT','UP','DOWN','RIGHT','HOME','END']]";
+
+    public static final String TERMIUS_EXPANDED_EXTRA_KEYS = "[" +
+        "['ESC','CTRL','ALT','TAB','SNIPPETS','HISTORY','CUSTOMIZE','UP','DOWN','COLLAPSE']," +
+        "['/','-','|','~','\"','\\'','{','}',':','BKSP']," +
+        "['<','>','$','&','%','#','^','*','(',')']," +
+        "['F1','F2','F3','F4','F5','F6','LEFT','DOWN','UP','RIGHT','ENTER']" +
+    "]";
+
     private ExtraKeysInfo mExtraKeysInfo;
+    private boolean mIsMoreKeysExpanded = false;
 
     final TermuxActivity mActivity;
     final TermuxTerminalViewClient mTermuxTerminalViewClient;
@@ -42,18 +53,46 @@ public class TermuxTerminalExtraKeys extends TerminalExtraKeys {
         setExtraKeys();
     }
 
+    public boolean isMoreKeysExpanded() {
+        return mIsMoreKeysExpanded;
+    }
+
+    public void setMoreKeysExpanded(boolean expanded) {
+        this.mIsMoreKeysExpanded = expanded;
+        setExtraKeys();
+        if (mActivity != null) {
+            mActivity.runOnUiThread(() -> {
+                if (mActivity.getExtraKeysView() != null) {
+                    mActivity.getExtraKeysView().reload(mExtraKeysInfo, mActivity.getTerminalToolbarDefaultHeight());
+                    mActivity.setTerminalToolbarHeight();
+                }
+            });
+        }
+    }
+
+    public void toggleExpandMoreKeys() {
+        setMoreKeysExpanded(!mIsMoreKeysExpanded);
+    }
 
     /**
      * Set the terminal extra keys and style.
      */
-    private void setExtraKeys() {
+    public void setExtraKeys() {
         mExtraKeysInfo = null;
 
         try {
-            // The mMap stores the extra key and style string values while loading properties
-            // Check {@link #getExtraKeysInternalPropertyValueFromValue(String)} and
-            // {@link #getExtraKeysStyleInternalPropertyValueFromValue(String)}
-            String extrakeys = (String) mActivity.getProperties().getInternalPropertyValue(TermuxPropertyConstants.KEY_EXTRA_KEYS, true);
+            String extrakeys;
+            if (mIsMoreKeysExpanded) {
+                extrakeys = TERMIUS_EXPANDED_EXTRA_KEYS;
+            } else {
+                extrakeys = (String) mActivity.getProperties().getInternalPropertyValue(TermuxPropertyConstants.KEY_EXTRA_KEYS, true);
+                if (extrakeys == null || extrakeys.isEmpty() ||
+                    extrakeys.contains("SNIPPETS") || extrakeys.contains("CUSTOMIZE") ||
+                    extrakeys.contains("MORE") || extrakeys.contains("],[") || extrakeys.contains("], [") ||
+                    extrakeys.contains("SPARKLE")) {
+                    extrakeys = TERMIUS_SINGLE_ROW_EXTRA_KEYS;
+                }
+            }
             String extraKeysStyle = (String) mActivity.getProperties().getInternalPropertyValue(TermuxPropertyConstants.KEY_EXTRA_KEYS_STYLE, true);
 
             ExtraKeysConstants.ExtraKeyDisplayMap extraKeyDisplayMap = ExtraKeysInfo.getCharDisplayMapForStyle(extraKeysStyle);
@@ -70,8 +109,8 @@ public class TermuxTerminalExtraKeys extends TerminalExtraKeys {
             try {
                 mExtraKeysInfo = new ExtraKeysInfo(TermuxPropertyConstants.DEFAULT_IVALUE_EXTRA_KEYS, TermuxPropertyConstants.DEFAULT_IVALUE_EXTRA_KEYS_STYLE, ExtraKeysConstants.CONTROL_CHARS_ALIASES);
             } catch (JSONException e2) {
-                Logger.showToast(mActivity, "Can't create default extra keys",true);
-                Logger.logStackTraceWithMessage(LOG_TAG, "Could create default extra keys: ", e);
+                Logger.showToast(mActivity, "Can't create default extra keys", true);
+                Logger.logStackTraceWithMessage(LOG_TAG, "Could create default extra keys: ", e2);
                 mExtraKeysInfo = null;
             }
         }
@@ -85,21 +124,68 @@ public class TermuxTerminalExtraKeys extends TerminalExtraKeys {
     @Override
     public void onTerminalExtraKeyButtonClick(View view, String key, boolean ctrlDown, boolean altDown, boolean shiftDown, boolean fnDown) {
         if ("KEYBOARD".equals(key)) {
-            if(mTermuxTerminalViewClient != null)
+            if (mTermuxTerminalViewClient != null)
                 mTermuxTerminalViewClient.onToggleSoftKeyboardRequest();
-        } else if ("DRAWER".equals(key)) {
-            DrawerLayout drawerLayout = mTermuxTerminalViewClient.getActivity().getDrawer();
-            if (drawerLayout.isDrawerOpen(Gravity.LEFT))
-                drawerLayout.closeDrawer(Gravity.LEFT);
-            else
-                drawerLayout.openDrawer(Gravity.LEFT);
-        } else if ("PASTE".equals(key)) {
-            if(mTermuxTerminalSessionActivityClient != null)
+        } else if ("DRAWER".equals(key) || "SESSION".equals(key)) {
+            if (mActivity != null) {
+                DrawerLayout drawerLayout = mActivity.getDrawer();
+                if (drawerLayout != null) {
+                    if (drawerLayout.isDrawerOpen(Gravity.LEFT))
+                        drawerLayout.closeDrawer(Gravity.LEFT);
+                    else
+                        drawerLayout.openDrawer(Gravity.LEFT);
+                    return;
+                }
+                com.termux.app.ui.termius.TermiusSessionDialogHelper.showSessionsDialog(mActivity);
+                return;
+            }
+        } else if ("PASTE".equals(key) || "CLIPBOARD".equals(key)) {
+            if (mTermuxTerminalSessionActivityClient != null)
                 mTermuxTerminalSessionActivityClient.onPasteTextFromClipboard(null);
-        }  else if ("SCROLL".equals(key)) {
+        } else if ("SCROLL".equals(key)) {
             TerminalView terminalView = mTermuxTerminalViewClient.getActivity().getTerminalView();
             if (terminalView != null && terminalView.mEmulator != null)
                 terminalView.mEmulator.toggleAutoScrollDisabled();
+        } else if ("SPARKLE".equals(key)) {
+            if (mActivity != null) {
+                mActivity.showExtendedPanel(com.termux.app.ui.termius.TermiusExtendedPanelController.TAB_SNIPPETS);
+            }
+        } else if ("KEY".equals(key)) {
+            if (mActivity != null && mActivity.getCurrentSession() != null) {
+                mActivity.getCurrentSession().write("sudo ");
+            }
+        } else if ("MOVE".equals(key)) {
+            if (mActivity != null) {
+                mActivity.showExtendedPanel(com.termux.app.ui.termius.TermiusExtendedPanelController.TAB_KEYPAD);
+            }
+        } else if ("SHIFT_TAB".equals(key)) {
+            if (mActivity != null && mActivity.getCurrentSession() != null) {
+                mActivity.getCurrentSession().write("\u001b[Z");
+            }
+        } else if ("SNIPPETS".equals(key) || "SNIPPET".equals(key) || "{}".equals(key)) {
+            if (mActivity != null) {
+                mActivity.showExtendedPanel(com.termux.app.ui.termius.TermiusExtendedPanelController.TAB_SNIPPETS);
+            }
+        } else if ("HISTORY".equals(key) || "HIST".equals(key) || "🕒".equals(key)) {
+            if (mActivity != null) {
+                mActivity.showExtendedPanel(com.termux.app.ui.termius.TermiusExtendedPanelController.TAB_HISTORY);
+            }
+        } else if ("CUSTOMIZE".equals(key) || "CUSTOM".equals(key)) {
+            if (mActivity != null) {
+                com.termux.app.ui.termius.TermiusCustomizeKeysHelper.showCustomizeDialog(mActivity);
+            }
+        } else if ("EXPAND".equals(key) || "MORE".equals(key) || "...".equals(key)) {
+            if (mActivity != null) {
+                mActivity.showExtendedPanel(com.termux.app.ui.termius.TermiusExtendedPanelController.TAB_KEYPAD);
+            }
+        } else if ("COLLAPSE".equals(key) || "LESS".equals(key)) {
+            if (mActivity != null) {
+                mActivity.hideExtendedPanel();
+            }
+        } else if ("EXTENDED".equals(key) || "GRID".equals(key) || "KEYPAD".equals(key)) {
+            if (mActivity != null) {
+                mActivity.showExtendedPanel(com.termux.app.ui.termius.TermiusExtendedPanelController.TAB_KEYPAD);
+            }
         } else {
             super.onTerminalExtraKeyButtonClick(view, key, ctrlDown, altDown, shiftDown, fnDown);
         }

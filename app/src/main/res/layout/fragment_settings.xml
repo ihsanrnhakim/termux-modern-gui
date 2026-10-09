@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingLeft="16.0dip" android:paddingTop="16.0dip" android:paddingRight="16.0dip" android:paddingBottom="100.0dip" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="24.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Settings" />
+        <TextView android:textSize="13.0sp" android:textColor="#ffaaaaaa" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" android:text="Customize appearance, terminal, storage, and system" />
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff2979ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="Appearance &amp; Theme" android:textAllCaps="true" android:letterSpacing="0.08" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" app:cardCornerRadius="16.0dip" app:cardElevation="0.0dip" app:strokeColor="#22ffffff" app:strokeWidth="1.0dip">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:divider="@drawable/shape_divider_settings" android:showDividers="middle">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_app_theme" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_settings_theme" android:contentDescription="App Theme" android:backgroundTint="#1a2563eb" app:tint="#ff2563eb" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="App Theme" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:ellipsize="end" android:id="@id/tv_current_app_theme" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dark Obsidian Glass, Light Crystal, Cyberpunk..." android:maxLines="1" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_terminal_styling" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_settings_styling" android:contentDescription="Terminal Styling" android:backgroundTint="#1adb2777" app:tint="#ffdb2777" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Terminal Styling &amp; Fonts" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Color scheme, fonts, and text size" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_terminal_watermark" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="7.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_distro_ubuntu" android:contentDescription="Distro Background" android:backgroundTint="#1ae95420" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Distro Background Watermark" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:ellipsize="end" android:id="@id/tv_terminal_watermark_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Adaptive distro logo on terminal background" android:maxLines="1" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_loading_screen_toggle" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_distro_terminalcode" android:contentDescription="Loading Screen" android:backgroundTint="#1a06b6d4" app:tint="#ff06b6d4" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Loading Screen" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:ellipsize="end" android:id="@id/tv_loading_screen_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tampilkan layar loading saat membuka aplikasi" android:maxLines="1" />
+                    </LinearLayout>
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@id/switch_loading_screen" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff2979ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="Terminal" android:textAllCaps="true" android:letterSpacing="0.08" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" app:cardCornerRadius="16.0dip" app:cardElevation="0.0dip" app:strokeColor="#22ffffff" app:strokeWidth="1.0dip">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:divider="@drawable/shape_divider_settings" android:showDividers="middle">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_termux_preferences" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_settings_terminal_core" android:contentDescription="Terminal Core Settings" android:backgroundTint="#1a7c3aed" app:tint="#ff7c3aed" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Terminal Core Settings" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Keyboard, bell, cursor, and input behavior" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_storage_access" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_settings_storage" android:contentDescription="Storage Setup" android:backgroundTint="#1ad97706" app:tint="#ffd97706" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Storage Setup &amp; Permissions" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Link ~/storage to device storage (/sdcard)" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_wake_lock" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_settings_wake_lock" android:contentDescription="Wake Lock" android:backgroundTint="#1a059669" app:tint="#ff059669" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Acquire Wake Lock" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Keep CPU active for background tasks" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_fix_mirrors" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_settings_mirrors" android:contentDescription="Repository Mirror" android:backgroundTint="#1a0891b2" app:tint="#ff0891b2" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Verify Repository Mirror" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ensure official package mirror is active" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff2979ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="Backup &amp; Restore" android:textAllCaps="true" android:letterSpacing="0.08" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" app:cardCornerRadius="16.0dip" app:cardElevation="0.0dip" app:strokeColor="#22ffffff" app:strokeWidth="1.0dip">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:divider="@drawable/shape_divider_settings" android:showDividers="middle">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_create_backup" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_settings_backup" android:contentDescription="Create Backup" android:backgroundTint="#1a2563eb" app:tint="#ff2563eb" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Create Backup" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Export tools, styling, fonts, and scripts (.zip)" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_restore_backup" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_settings_restore" android:contentDescription="Restore Backup" android:backgroundTint="#1a16a34a" app:tint="#ff16a34a" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Restore from Backup" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Import tools and configs from .zip backup" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_full_system_backup" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_settings_rootfs" android:contentDescription="Full Rootfs Backup" android:backgroundTint="#1aea580c" app:tint="#ffea580c" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Full Rootfs Backup" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Export full Linux environment via terminal (tar.gz)" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#fff59e0b" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="Donation &amp; Support" android:textAllCaps="true" android:letterSpacing="0.08" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" app:cardCornerRadius="16.0dip" app:cardElevation="0.0dip" app:strokeColor="#22ffffff" app:strokeWidth="1.0dip">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:divider="@drawable/shape_divider_settings" android:showDividers="middle">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_donate_saweria" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_donate_saweria" android:contentDescription="Saweria" android:backgroundTint="#22f59e0b" app:tint="#fff59e0b" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Saweria Donation" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="https://saweria.co/irnhakim" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/card_donate_qris" android:background="?selectableItemBackground" android:padding="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_donate_qris" android:contentDescription="QRIS" android:backgroundTint="#2210b981" app:tint="#ff10b981" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="QRIS Donation" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tap to view and save QRIS code to gallery" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_chevron_right" android:contentDescription="Open" app:tint="#ff666666" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff2979ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="About" android:textAllCaps="true" android:letterSpacing="0.08" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" app:cardCornerRadius="16.0dip" app:cardElevation="0.0dip" app:strokeColor="#22ffffff" app:strokeWidth="1.0dip">
+            <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="17.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Termux GUI" />
+                <TextView android:textSize="12.0sp" android:textColor="#ff4caf50" android:id="@id/tv_app_version" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="v1.2.1 • 16KB ELF Aligned (Android 15+ Ready)" />
+                <View android:background="#15ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="12.0dip" android:layout_marginBottom="12.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="#ffaaaaaa" android:id="@id/tv_app_details" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Package: com.termux\nTarget: Android 9.0 – 15+\nArchitecture: aarch64 / arm64-v8a" android:lineSpacingExtra="4.0dip" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,39 +1,55 @@
-# From https://gist.github.com/iainconnor/8605514
-# with the addition of the /captures below.
-/captures
-
-# Built application files
+# Built application files & artifacts
 build/
+*/build/
 release/
+/captures
 *.apk
-*.so
-.externalNativeBuild
-.cxx
+*.aab
 *.zip
 
-# Local configuration file (sdk path, etc)
+# Native build cache
+.externalNativeBuild
+.cxx/
+*/.cxx/
+cmake-build-*/
+
+# Local configuration files
 local.properties
-
-# Gradle generated files
 .gradle/
+.kotlin/
 
-# Signing files
-.signing/
-
-# Intellij
+# Android Studio / IntelliJ IDEA
 .idea/
 *.iml
+*.ipr
+*.iws
+out/
 
-# Vim
-*.swo
-*.swp
+# Signing keys & certificates
+.signing/
+*.jks
+*.keystore
+*.key
+*.pem
 
-# OS-specific files
+# Log & temp files
+*.log
+hs_err_pid*.log
+*.tmp
+*.bak
+
+# OS specific files
 .DS_Store
 .DS_Store?
 ._*
 .Spotlight-V100
 .Trashes
-.swp
-ehthumbs.db
 Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Editors
+*.swp
+*.swo
+*~
+.vscode/

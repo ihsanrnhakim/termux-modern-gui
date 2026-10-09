@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#161826">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/ic_termius_customize"
+                    app:tint="#82AAFF" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Customize Extra Keys"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/btn_close_customize"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_alignParentEnd="true"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:padding="4dp"
+                android:src="@drawable/ic_close"
+                app:tint="#A6ACCD" />
+        </RelativeLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quick Presets"
+            android:textColor="#82AAFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <!-- Preset 1: Termius Modern -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_preset_termius"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#202438"
+            android:gravity="start|center_vertical"
+            android:padding="12dp"
+            android:text="Termius Modern (Recommended)\nSingle-row chips with {}, 🕒, ⚙, ⌨, Esc, Ctrl, Alt, Tab, Arrows"
+            android:textAllCaps="false"
+            android:textColor="#EEFFFF"
+            android:textSize="12sp"
+            app:cornerRadius="8dp"
+            app:strokeColor="#3A3F5E"
+            app:strokeWidth="1dp" />
+
+        <!-- Preset 2: Termius Dual Row -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_preset_dual_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#202438"
+            android:gravity="start|center_vertical"
+            android:padding="12dp"
+            android:text="Termius Dual-Row Expanded&#10;Row 1: {}, 🕒, ⚙, ⌨, Esc, Ctrl, Alt, Tab&#10;Row 2: /, -, |, ~, &quot;, Left, Down, Up, Right, Enter"
+            android:textAllCaps="false"
+            android:textColor="#EEFFFF"
+            android:textSize="12sp"
+            app:cornerRadius="8dp"
+            app:strokeColor="#3A3F5E"
+            app:strokeWidth="1dp" />
+
+        <!-- Preset 3: Tmux & Vim Master -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_preset_tmux_vim"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#202438"
+            android:gravity="start|center_vertical"
+            android:padding="12dp"
+            android:text="Tmux &amp; Vim Developer&#10;Row 1: ESC, CTRL, ALT, TAB, {}, 🕒, ⚙, UP, DOWN&#10;Row 2: :, /, ~, %, &quot;, |, LEFT, RIGHT, ENTER"
+            android:textAllCaps="false"
+            android:textColor="#EEFFFF"
+            android:textSize="12sp"
+            app:cornerRadius="8dp"
+            app:strokeColor="#3A3F5E"
+            app:strokeWidth="1dp" />
+
+        <!-- Preset 4: Classic Termux -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_preset_classic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#202438"
+            android:gravity="start|center_vertical"
+            android:padding="12dp"
+            android:text="Termux Classic\nDefault 2-row keys layout"
+            android:textAllCaps="false"
+            android:textColor="#EEFFFF"
+            android:textSize="12sp"
+            app:cornerRadius="8dp"
+            app:strokeColor="#3A3F5E"
+            app:strokeWidth="1dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Custom Keys Definition (JSON Matrix)"
+            android:textColor="#82AAFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/et_custom_keys_json"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginTop="8dp"
+            android:background="#202438"
+            android:fontFamily="monospace"
+            android:gravity="top|start"
+            android:hint="[['ESC', 'CTRL', 'ALT', 'TAB', 'SNIPPETS', 'HISTORY', 'CUSTOMIZE', 'UP', 'DOWN']]"
+            android:inputType="textMultiLine"
+            android:padding="12dp"
+            android:textColor="#EEFFFF"
+            android:textColorHint="#6C7293"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cancel_customize"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:backgroundTint="#23273C"
+                android:text="Cancel"
+                android:textAllCaps="false"
+                android:textColor="#A6ACCD"
+                app:cornerRadius="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_apply_customize"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:backgroundTint="#82AAFF"
+                android:text="Apply Keys"
+                android:textAllCaps="false"
+                android:textColor="#0F111A"
+                android:textStyle="bold"
+                app:cornerRadius="8dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

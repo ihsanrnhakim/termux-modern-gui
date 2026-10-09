@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/modern_card_bg" android:padding="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="20.0sp" android:textColor="@color/modern_text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" android:text="Terminal Sessions" android:fontFamily="sans-serif-black" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip">
+        <TextView android:textSize="15.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Restore Sessions on Startup" android:layout_weight="1.0" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_session_restore" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Default New Session" />
+    <Spinner android:id="@id/spinner_session_default_new" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginBottom="12.0dip" />
+    <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Open Session In" />
+    <Spinner android:id="@id/spinner_session_open_in" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginBottom="12.0dip" />
+    <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Max Concurrent Sessions" />
+    <Spinner android:id="@id/spinner_session_max" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginBottom="12.0dip" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+        <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Confirm Before Closing Session" android:layout_weight="1.0" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_confirm_close" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip">
+        <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Auto Close Terminal on Exit" android:layout_weight="1.0" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_auto_close" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <Button android:textColor="#ff0d1117" android:id="@id/btn_save" android:layout_width="fill_parent" android:layout_height="50.0dip" android:text="Save Sessions Settings" android:backgroundTint="@color/modern_accent" />
+</LinearLayout>

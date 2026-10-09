@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="@color/modern_card_bg" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:padding="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="20.0sp" android:textColor="@color/modern_text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" android:text="Terminal Preferences" android:fontFamily="sans-serif-black" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Font Size" android:layout_weight="1.0" />
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/modern_accent" android:id="@id/tv_term_font_size_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14 pt" />
+        </LinearLayout>
+        <com.google.android.material.slider.Slider android:id="@id/slider_term_font_size" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:stepSize="1.0" android:valueFrom="8.0" android:valueTo="28.0" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Font Family" />
+        <Spinner android:id="@id/spinner_font_family" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginBottom="10.0dip" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Color Scheme" />
+        <Spinner android:id="@id/spinner_color_scheme" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginBottom="10.0dip" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cursor Style" />
+        <Spinner android:id="@id/spinner_cursor_style" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginBottom="10.0dip" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Scrollback Buffer" />
+        <Spinner android:id="@id/spinner_scrollback" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginBottom="14.0dip" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Cursor Blinking" android:layout_weight="1.0" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_cursor_blink" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Keep Screen Awake" android:layout_weight="1.0" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_keep_awake" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Copy on Select" android:layout_weight="1.0" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_copy_select" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Paste Confirmation Dialog" android:layout_weight="1.0" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_paste_confirm" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Haptic Feedback (Vibration)" android:layout_weight="1.0" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_haptic" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Terminal Bell Sound / Vibrate" android:layout_weight="1.0" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_bell" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <Button android:textColor="#ff0d1117" android:id="@id/btn_save" android:layout_width="fill_parent" android:layout_height="50.0dip" android:text="Save Terminal Settings" android:backgroundTint="@color/modern_accent" />
+    </LinearLayout>
+</ScrollView>

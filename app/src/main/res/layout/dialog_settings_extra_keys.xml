@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/modern_card_bg" android:padding="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="20.0sp" android:textColor="@color/modern_text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" android:text="Extra Keys Configuration" android:fontFamily="sans-serif-black" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dip">
+        <TextView android:textSize="15.0sp" android:textColor="@color/modern_text_primary" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Enable Extra Keys Bar" android:layout_weight="1.0" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@id/switch_extra_keys_enabled" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="6.0dip" android:text="Custom Keys / Shortcuts" />
+    <EditText android:textSize="13.0sp" android:textColor="@color/modern_text_primary" android:textColorHint="@color/modern_text_secondary" android:gravity="start|top" android:id="@id/et_custom_keys_json" android:background="@drawable/bg_search_input" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="100.0dip" android:layout_marginBottom="12.0dip" android:hint="Custom key bindings (one per line or JSON format)..." android:fontFamily="monospace" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip">
+        <Button android:textColor="@color/modern_accent" android:id="@id/btn_add_custom_key" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="+ Add Key" android:layout_weight="1.0" android:layout_marginEnd="6.0dip" style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+        <Button android:textColor="#fff85149" android:id="@id/btn_reset_extra_keys" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Reset Default" android:layout_weight="1.0" android:layout_marginStart="6.0dip" style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+    </LinearLayout>
+    <Button android:textColor="#ff0d1117" android:id="@id/btn_save" android:layout_width="fill_parent" android:layout_height="50.0dip" android:text="Save Extra Keys" android:backgroundTint="@color/modern_accent" />
+</LinearLayout>

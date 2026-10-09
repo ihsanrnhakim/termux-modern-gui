@@ -94,6 +94,24 @@ public class ExtraKeysConstants {
             put("KEYBOARD", "⌨"); // U+2328 ⌨ KEYBOARD not well known but easy to understand
             put("PASTE", "⎘"); // U+2398
             put("SCROLL", "⇳"); // U+21F3
+            put("SNIPPETS", "{}");
+            put("SNIP", "{}");
+            put("HISTORY", "🕒");
+            put("HIST", "🕒");
+            put("CUSTOMIZE", "⚙");
+            put("CUSTOM", "⚙");
+            put("EXTENDED", "⊞");
+            put("GRID", "⊞");
+            put("MORE", "•••");
+            put("EXPAND", "•••");
+            put("COLLAPSE", "▼");
+            put("LESS", "▼");
+            put("...", "•••");
+            put("SHIFT_TAB", "shift+tab");
+            put("SPARKLE", "✨");
+            put("KEY", "🗝");
+            put("MOVE", "⤢");
+            put("CLIPBOARD", "📎");
         }};
 
         public static final ExtraKeyDisplayMap LESS_KNOWN_CHARACTERS_DISPLAY = new ExtraKeyDisplayMap() {{
@@ -158,13 +176,55 @@ public class ExtraKeysConstants {
         }};
 
         /**
+         * Termius Modern SSH Client style keys display map
+         */
+        public static final ExtraKeyDisplayMap TERMIUS_CHAR_DISPLAY = new ExtraKeyDisplayMap() {{
+            putAll(CLASSIC_ARROWS_DISPLAY);
+            putAll(WELL_KNOWN_CHARACTERS_DISPLAY);
+            put("SPARKLE", "✨");
+            put("KEY", "🗝");
+            put("MOVE", "⤢");
+            put("CLIPBOARD", "📎");
+            put("PASTE", "📎");
+            put("SHIFT_TAB", "shift+tab");
+            put("ESC", "esc");
+            put("CTRL", "ctrl");
+            put("ALT", "alt");
+            put("TAB", "tab");
+            put("SHIFT", "shift");
+            put("FN", "fn");
+            put("HOME", "home");
+            put("END", "end");
+            put("PGUP", "pgUp");
+            put("PGDN", "pgDn");
+            put("INS", "ins");
+            put("DEL", "del");
+            put("BKSP", "⌫");
+            put("ENTER", "⏎");
+            put("DRAWER", "☰");
+            put("KEYBOARD", "⌨");
+            put("GRID", "㗊");
+            put("SNIPPETS", "{}");
+            put("SNIP", "{}");
+            put("HISTORY", "🕒");
+            put("HIST", "🕒");
+            put("CUSTOMIZE", "⚙");
+            put("CUSTOM", "⚙");
+            put("MORE", "•••");
+            put("EXPAND", "•••");
+            put("COLLAPSE", "▼");
+            put("UP", "↑");
+            put("DOWN", "↓");
+            put("LEFT", "←");
+            put("RIGHT", "→");
+            putAll(NICER_LOOKING_DISPLAY);
+        }};
+
+        /**
          * Some classic symbols everybody knows
          */
         public static final ExtraKeyDisplayMap DEFAULT_CHAR_DISPLAY = new ExtraKeyDisplayMap() {{
-            putAll(CLASSIC_ARROWS_DISPLAY);
-            putAll(WELL_KNOWN_CHARACTERS_DISPLAY);
-            putAll(NICER_LOOKING_DISPLAY);
-            // all other characters are displayed as themselves
+            putAll(TERMIUS_CHAR_DISPLAY);
         }};
 
     }

@@ -57,7 +57,7 @@ import static com.termux.shared.termux.TermuxConstants.TERMUX_STAGING_PREFIX_DIR
  * <p/>
  * (5.2) For every other zip entry, extract it into $STAGING_PREFIX and set execute permissions if necessary.
  */
-final class TermuxInstaller {
+public final class TermuxInstaller {
 
     private static final String LOG_TAG = "TermuxInstaller";
 
@@ -107,6 +107,7 @@ final class TermuxInstaller {
             if (TermuxFileUtils.isTermuxPrefixDirectoryEmpty()) {
                 Logger.logInfo(LOG_TAG, "The termux prefix directory \"" + TERMUX_PREFIX_DIR_PATH + "\" exists but is empty or only contains specific unimportant files.");
             } else {
+                extractDistroSupportBundle(activity);
                 whenDone.run();
                 return;
             }
@@ -217,6 +218,7 @@ final class TermuxInstaller {
                     }
 
                     Logger.logInfo(LOG_TAG, "Bootstrap packages installed successfully.");
+                    extractDistroSupportBundle(activity);
 
                     // Recreate env file since termux prefix was wiped earlier
                     TermuxShellEnvironment.writeEnvironmentToFile(activity);
@@ -373,6 +375,97 @@ final class TermuxInstaller {
 
     private static Error ensureDirectoryExists(File directory) {
         return FileUtils.createDirectoryFile(directory.getAbsolutePath());
+    }
+
+    public static synchronized void extractDistroSupportBundle(final Context context) {
+        try {
+            File binDir = new File(TermuxConstants.TERMUX_BIN_PREFIX_DIR_PATH);
+            File libDir = new File(TermuxConstants.TERMUX_LIB_PREFIX_DIR_PATH);
+            File usrDir = new File(TermuxConstants.TERMUX_PREFIX_DIR_PATH);
+
+            File prootDistro = new File(binDir, "proot-distro");
+            File proot = new File(binDir, "proot");
+            File file = new File(binDir, "file");
+            File ubuntuProfile = new File(TermuxConstants.TERMUX_ETC_PREFIX_DIR_PATH + "/proot-distro/ubuntu.sh");
+            File marker = new File(usrDir, ".distro_support_v6");
+
+            if (prootDistro.exists() && proot.exists() && file.exists() && ubuntuProfile.exists() && marker.exists()) {
+                return;
+            }
+
+            Logger.logInfo(LOG_TAG, "Extracting distro support bundle from assets.");
+
+            String targetAbi = "arm64-v8a";
+            String[] supportedAbis = Build.SUPPORTED_ABIS;
+            if (supportedAbis != null && supportedAbis.length > 0) {
+                for (String abi : supportedAbis) {
+                    if ("arm64-v8a".equals(abi) || "armeabi-v7a".equals(abi) || "x86_64".equals(abi) || "x86".equals(abi)) {
+                        targetAbi = abi;
+                        break;
+                    }
+                }
+            }
+
+            byte[] buffer = new byte[8192];
+            try (ZipInputStream zipIn = new ZipInputStream(context.getAssets().open("distro_support.zip"))) {
+                ZipEntry entry;
+                while ((entry = zipIn.getNextEntry()) != null) {
+                    String entryName = entry.getName();
+                    String relativePath = null;
+                    if (entryName.startsWith("common/")) {
+                        relativePath = entryName.substring(7);
+                    } else if (entryName.startsWith(targetAbi + "/")) {
+                        relativePath = entryName.substring(targetAbi.length() + 1);
+                    }
+
+                    if (relativePath != null && !relativePath.isEmpty()) {
+                        File targetFile = new File(usrDir, relativePath);
+                        if (entry.isDirectory()) {
+                            ensureDirectoryExists(targetFile);
+                        } else {
+                            ensureDirectoryExists(targetFile.getParentFile());
+                            try (FileOutputStream out = new FileOutputStream(targetFile)) {
+                                int read;
+                                while ((read = zipIn.read(buffer)) != -1) {
+                                    out.write(buffer, 0, read);
+                                }
+                            }
+
+                            if (relativePath.startsWith("bin/") || relativePath.startsWith("libexec/")) {
+                                Os.chmod(targetFile.getAbsolutePath(), 0755);
+                            } else if (relativePath.startsWith("lib/")) {
+                                Os.chmod(targetFile.getAbsolutePath(), 0755);
+                            }
+                        }
+                    }
+                }
+            }
+
+            File tallocVersioned = new File(libDir, "libtalloc.so.2.4.3");
+            File tallocSo2 = new File(libDir, "libtalloc.so.2");
+            File tallocSo = new File(libDir, "libtalloc.so");
+
+            if (tallocVersioned.exists()) {
+                if (!tallocSo2.exists()) {
+                    try {
+                        Os.symlink("libtalloc.so.2.4.3", tallocSo2.getAbsolutePath());
+                    } catch (Exception ignored) {}
+                }
+                if (!tallocSo.exists()) {
+                    try {
+                        Os.symlink("libtalloc.so.2", tallocSo.getAbsolutePath());
+                    } catch (Exception ignored) {}
+                }
+            }
+
+            try (FileOutputStream markerOut = new FileOutputStream(marker)) {
+                // write marker
+            }
+
+            Logger.logInfo(LOG_TAG, "Distro support bundle extracted successfully.");
+        } catch (Exception e) {
+            Logger.logStackTraceWithMessage(LOG_TAG, "Failed to extract distro support bundle", e);
+        }
     }
 
     public static byte[] loadZipBytes() {

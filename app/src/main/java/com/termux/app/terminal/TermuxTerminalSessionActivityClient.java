@@ -165,6 +165,7 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
                 mActivity.showToast(toToastTitle(finishedSession) + " - exited", true);
         }
 
+        int exitStatus = finishedSession.getExitStatus();
         if (mActivity.getPackageManager().hasSystemFeature(PackageManager.FEATURE_LEANBACK)) {
             // On Android TV devices we need to use older behaviour because we may
             // not be able to have multiple launcher icons.
@@ -172,9 +173,8 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
                 removeFinishedSession(finishedSession);
             }
         } else {
-            // Once we have a separate launcher icon for the failsafe session, it
-            // should be safe to auto-close session on exit code '0' or '130'.
-            if (finishedSession.getExitStatus() == 0 || finishedSession.getExitStatus() == 130 || isPluginExecutionCommandWithPendingResult) {
+            // Auto-close session on normal exit (0), Ctrl+C/SIGINT (130), SIGKILL (9, 137), SIGTERM (15, 143), or plugin commands
+            if (exitStatus == 0 || exitStatus == 130 || exitStatus == 9 || exitStatus == 137 || exitStatus == 15 || exitStatus == 143 || isPluginExecutionCommandWithPendingResult) {
                 removeFinishedSession(finishedSession);
             }
         }
@@ -302,6 +302,8 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
         // be stale, like current session not selected or scrolled to.
         checkAndScrollToSession(session);
         updateBackgroundColor();
+        mActivity.updateTopBarSessionTitle();
+        mActivity.termuxSessionListNotifyUpdated();
     }
 
     void notifyOfSessionChange() {
@@ -430,6 +432,28 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
         return service.getTerminalSessionForHandle(sessionHandle);
     }
 
+    public void deleteSession(TerminalSession session) {
+        TermuxService service = mActivity.getTermuxService();
+        if (service != null && session != null) {
+            boolean isCurrent = session.equals(mActivity.getCurrentSession());
+            session.finishIfRunning();
+            int index = service.removeTermuxSession(session);
+            int size = service.getTermuxSessionsSize();
+            if (size == 0) {
+                addNewSession(false, null);
+            } else if (isCurrent) {
+                if (index >= size) {
+                    index = size - 1;
+                }
+                TermuxSession termuxSession = service.getTermuxSession(index);
+                if (termuxSession != null) {
+                    setCurrentSession(termuxSession.getTerminalSession());
+                }
+            }
+            termuxSessionListNotifyUpdated();
+        }
+    }
+
     public void removeFinishedSession(TerminalSession finishedSession) {
         // Return pressed with finished session - remove it.
         TermuxService service = mActivity.getTermuxService();
@@ -439,8 +463,7 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
 
         int size = service.getTermuxSessionsSize();
         if (size == 0) {
-            // There are no sessions to show, so finish the activity.
-            mActivity.finishActivityIfNotFinishing();
+            addNewSession(false, null);
         } else {
             if (index >= size) {
                 index = size - 1;
@@ -449,10 +472,13 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
             if (termuxSession != null)
                 setCurrentSession(termuxSession.getTerminalSession());
         }
+        termuxSessionListNotifyUpdated();
     }
 
     public void termuxSessionListNotifyUpdated() {
         mActivity.termuxSessionListNotifyUpdated();
+        mActivity.updateTopBarSessionTitle();
+        mActivity.updateTermiusSessionsTabBar();
     }
 
     public void checkAndScrollToSession(TerminalSession session) {

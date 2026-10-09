@@ -2,4 +2,7 @@
 <resources>
     <attr name="termuxActivityDrawerBackground" format="reference" />
     <attr name="termuxActivityDrawerImageTint" format="reference" />
+    <attr name="colorAccentButton" format="reference|color" />
+    <attr name="colorAccentLight" format="reference|color" />
+    <attr name="colorAccentText" format="reference|color" />
 </resources>

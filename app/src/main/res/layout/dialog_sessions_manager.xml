@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="#ff1e1e2e" android:padding="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@+id/sheet_drag_handle" android:layout_gravity="center_horizontal" android:background="#ff45475a" android:layout_width="40.0dip" android:layout_height="4.0dip" android:layout_marginBottom="16.0dip" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="#ffcdd6f4" android:id="@id/tv_sessions_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Active Sessions" />
+            <TextView android:textSize="12.0sp" android:textColor="#ffa6adc8" android:id="@id/tv_sessions_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Switch or close terminal sessions" />
+        </LinearLayout>
+        <ImageButton android:id="@id/btn_close_sheet" android:background="?selectableItemBackgroundBorderless" android:layout_width="36.0dip" android:layout_height="36.0dip" android:src="@drawable/ic_close" android:contentDescription="Close" app:tint="#ffa6adc8" />
+    </LinearLayout>
+    <View android:id="@+id/divider_sessions_top" android:background="#ff313244" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="12.0dip" android:layout_marginBottom="12.0dip" />
+    <LinearLayout android:orientation="vertical" android:id="@id/layout_sessions_container" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <View android:id="@+id/divider_sessions_bottom" android:background="#ff313244" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="12.0dip" android:layout_marginBottom="16.0dip" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.google.android.material.button.MaterialButton android:textColor="#ff89b4fa" android:id="@id/btn_add_session" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="+ New Session" android:layout_weight="1.0" android:layout_marginEnd="8.0dip" app:cornerRadius="8.0dip" app:strokeColor="#ff89b4fa" style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+        <com.google.android.material.button.MaterialButton android:textColor="#ffffffff" android:id="@id/btn_add_ubuntu_session" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="+ Ubuntu Session" android:layout_weight="1.0" app:backgroundTint="#ffe95420" app:cornerRadius="8.0dip" />
+    </LinearLayout>
+</LinearLayout>

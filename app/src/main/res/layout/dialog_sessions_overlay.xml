@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView android:id="@id/dialog_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="16.0dip" app:cardBackgroundColor="#ff1a1e26" app:cardCornerRadius="20.0dip" app:cardElevation="16.0dip" app:strokeColor="#22ffffff" app:strokeWidth="1.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@id/iv_overlay_header_icon" android:background="@drawable/shape_icon_badge" android:padding="8.0dip" android:layout_width="38.0dip" android:layout_height="38.0dip" android:src="@drawable/ic_terminal_prompt" android:contentDescription="Terminal Sessions" android:backgroundTint="#222979ff" app:tint="#ff2979ff" />
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/tv_overlay_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Terminal Sessions" />
+                <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:id="@id/tv_session_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tap to switch • Hold to rename" />
+            </LinearLayout>
+            <ImageButton android:id="@id/btn_overlay_settings" android:background="?android:selectableItemBackgroundBorderless" android:padding="7.0dip" android:layout_width="36.0dip" android:layout_height="36.0dip" android:src="@drawable/ic_settings" android:scaleType="fitCenter" android:contentDescription="Settings" app:tint="#ffaaaaaa" />
+            <ImageButton android:id="@id/btn_overlay_close" android:background="?android:selectableItemBackgroundBorderless" android:padding="7.0dip" android:layout_width="36.0dip" android:layout_height="36.0dip" android:src="@drawable/ic_close" android:scaleType="fitCenter" android:contentDescription="Close" android:layout_marginStart="4.0dip" app:tint="#ffaaaaaa" />
+        </LinearLayout>
+        <View android:background="#18ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="12.0dip" android:layout_marginBottom="12.0dip" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_sessions" android:layout_width="fill_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="true" />
+        <View android:background="#18ffffff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="12.0dip" android:layout_marginBottom="12.0dip" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.google.android.material.button.MaterialButton android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/btn_overlay_new_session" android:layout_width="0.0dip" android:layout_height="48.0dip" android:text="+ NEW SESSION" android:layout_weight="1.0" app:backgroundTint="#ff2979ff" app:cornerRadius="12.0dip" />
+            <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:textStyle="bold" android:id="@id/btn_overlay_keyboard" android:layout_width="wrap_content" android:layout_height="48.0dip" android:text="KEYBOARD" android:layout_marginStart="8.0dip" app:cornerRadius="12.0dip" app:strokeColor="#33ffffff" style="@style/Widget.Material3.Button.OutlinedButton" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -220,6 +220,13 @@ public final class TerminalSession extends TerminalOutput {
         return mEmulator;
     }
 
+    public String getTranscriptText() {
+        if (mEmulator == null || mEmulator.getScreen() == null) {
+            return "";
+        }
+        return mEmulator.getScreen().getTranscriptText();
+    }
+
     /** Notify the {@link #mClient} that the screen has changed. */
     protected void notifyScreenUpdate() {
         mClient.onTextChanged(this);

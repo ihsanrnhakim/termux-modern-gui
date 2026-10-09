@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:paddingBottom="80.0dip" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip">
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="24.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Linux Workspace" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff4caf50" android:id="@id/tv_device_info" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ready • Local Environment" />
+            </LinearLayout>
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:id="@id/tv_env_count" android:paddingLeft="12.0dip" android:paddingTop="6.0dip" android:paddingRight="12.0dip" android:paddingBottom="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 Environments" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip">
+            <TextView android:textSize="18.0sp" android:textStyle="bold" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="My Linux Environments" android:layout_weight="1.0" />
+            <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:textColor="#ff4caf50" android:id="@id/btn_scan_refresh" android:paddingLeft="8.0dip" android:paddingRight="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔄 Refresh" style="@style/Widget.Material3.Button.TextButton" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/layout_empty_env" android:background="#15ffffff" android:padding="16.0dip" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="14.0sp" android:textColor="#ffaaaaaa" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No Linux environments installed yet." />
+            <com.google.android.material.button.MaterialButton android:id="@id/btn_go_to_distros" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="Browse &amp; Install Distros" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_installed_envs" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/layout_saved_tools_header" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginBottom="8.0dip">
+            <TextView android:textSize="18.0sp" android:textStyle="bold" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Pinned Tools" android:layout_weight="1.0" />
+            <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:textColor="#ff2979ff" android:id="@id/btn_view_all_tools" android:paddingLeft="8.0dip" android:paddingRight="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="View All Tools ›" style="@style/Widget.Material3.Button.TextButton" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_saved_tools" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" />
+        <TextView android:textSize="18.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dip" android:layout_marginBottom="8.0dip" android:text="Quick Commands" />
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.google.android.material.card.MaterialCardView android:id="@id/card_cmd_update" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" app:cardCornerRadius="12.0dip" app:strokeWidth="1.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_home_cmd_update" android:contentDescription="Update Packages" android:backgroundTint="#1a2563eb" app:tint="#ff2563eb" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Update Packages" />
+                        <TextView android:textSize="12.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="pkg update &amp;&amp; pkg upgrade -y" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton android:id="@id/btn_run_update" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RUN" app:cornerRadius="8.0dip" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@id/card_cmd_storage" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" app:cardCornerRadius="12.0dip" app:strokeWidth="1.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_settings_storage" android:contentDescription="Setup Storage Access" android:backgroundTint="#1ad97706" app:tint="#ffd97706" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Setup Storage Access" />
+                        <TextView android:textSize="12.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="termux-setup-storage" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton android:id="@id/btn_run_storage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RUN" app:cornerRadius="8.0dip" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@id/card_cmd_sysinfo" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" app:cardCornerRadius="12.0dip" app:strokeWidth="1.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <ImageView android:background="@drawable/shape_icon_badge" android:padding="9.0dip" android:layout_width="40.0dip" android:layout_height="40.0dip" android:src="@drawable/ic_home_cmd_sysinfo" android:contentDescription="System Info &amp; Storage" android:backgroundTint="#1a059669" app:tint="#ff059669" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+                        <TextView android:textSize="15.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="System Info &amp; Storage" />
+                        <TextView android:textSize="12.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="uname -a &amp;&amp; df -h" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton android:id="@id/btn_run_sysinfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RUN" app:cornerRadius="8.0dip" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

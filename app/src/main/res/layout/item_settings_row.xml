@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="?android:selectableItemBackground" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="16.0dip" android:paddingEnd="16.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <TextView android:textSize="16.0sp" android:textColor="@color/modern_text_primary" android:id="@id/tv_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Setting Title" android:fontFamily="sans-serif-medium" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/modern_text_secondary" android:id="@id/tv_subtitle" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Setting Subtitle" />
+    </LinearLayout>
+    <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="@color/modern_text_secondary" android:id="@id/tv_chevron" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" />
+</LinearLayout>

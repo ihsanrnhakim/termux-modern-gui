@@ -4,6 +4,12 @@ import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import com.termux.app.ui.WorkspaceActivity;
+import com.termux.app.ui.styling.TerminalStylingActivity;
+import com.termux.app.ui.terminal.SessionsOverlayDialogHelper;
+import com.termux.app.ui.terminal.TerminalWatermarkManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -20,11 +26,17 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.widget.TextView;
+import android.text.TextUtils;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
+import android.view.LayoutInflater;
+import java.util.List;
+import com.termux.shared.termux.shell.command.runner.terminal.TermuxSession;
 
 import com.termux.R;
 import com.termux.app.api.file.FileReceiverActivity;
@@ -78,6 +90,10 @@ import java.util.Arrays;
  * about memory leaks.
  */
 public final class TermuxActivity extends AppCompatActivity implements ServiceConnection {
+
+    public static final String EXTRA_CUSTOM_COMMAND = "com.termux.app.TermuxActivity.EXTRA_CUSTOM_COMMAND";
+    public static final String EXTRA_CUSTOM_WORKING_DIRECTORY = "com.termux.app.TermuxActivity.EXTRA_CUSTOM_WORKING_DIRECTORY";
+    public static final String EXTRA_ENVIRONMENT_ID = "com.termux.app.TermuxActivity.EXTRA_ENVIRONMENT_ID";
 
     /**
      * The connection to the {@link TermuxService}. Requested in {@link #onCreate(Bundle)} with a call to
@@ -142,6 +158,30 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
      * The {@link TermuxActivity} broadcast receiver for various things like terminal style configuration changes.
      */
     private final BroadcastReceiver mTermuxActivityBroadcastReceiver = new TermuxActivityBroadcastReceiver();
+    private String mCurrentEnvironmentId = null;
+    private long mLastWatermarkScreenCheck = 0;
+
+    public String getCurrentEnvironmentId() {
+        return this.mCurrentEnvironmentId;
+    }
+
+    public void setCurrentEnvironmentId(String envId) {
+        this.mCurrentEnvironmentId = envId;
+        updateTerminalWatermark();
+    }
+
+    public void updateTerminalWatermark() {
+        runOnUiThread(() -> TerminalWatermarkManager.updateWatermark(this));
+    }
+
+    public void checkWatermarkFromScreen() {
+        long jCurrentTimeMillis = System.currentTimeMillis();
+        if (jCurrentTimeMillis - this.mLastWatermarkScreenCheck < 1500) {
+            return;
+        }
+        this.mLastWatermarkScreenCheck = jCurrentTimeMillis;
+        updateTerminalWatermark();
+    }
 
     /**
      * The last toast shown, used cancel current toast before showing new in {@link #showToast(String, boolean)}.
@@ -251,6 +291,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
         setToggleKeyboardView();
 
+        setTermiusBottomDockView();
+
         registerForContextMenu(mTerminalView);
 
         FileReceiverActivity.updateFileReceiverActivityComponentsState(this);
@@ -304,6 +346,17 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     @Override
     public void onResume() {
         super.onResume();
+
+        updateTerminalWatermark();
+        updateTermiusSessionsTabBar();
+        com.termux.app.ui.theme.AppThemeManager.INSTANCE.applyToTermuxActivity(this);
+
+        if (mTermuxTerminalSessionActivityClient != null) {
+            mTermuxTerminalSessionActivityClient.checkForFontAndColors();
+        }
+        if (mTerminalView != null) {
+            mTerminalView.onScreenUpdated();
+        }
 
         Logger.logVerbose(LOG_TAG, "onResume");
 
@@ -378,6 +431,48 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
 
 
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (mTermuxService != null && intent != null && intent.hasExtra(EXTRA_CUSTOM_COMMAND)) {
+            handleCustomCommandIntent(intent);
+        }
+    }
+
+    private void handleCustomCommandIntent(Intent intent) {
+        if (intent == null || !intent.hasExtra(EXTRA_CUSTOM_COMMAND)) return;
+        String command = intent.getStringExtra(EXTRA_CUSTOM_COMMAND);
+        String workingDir = intent.getStringExtra(EXTRA_CUSTOM_WORKING_DIRECTORY);
+        if (workingDir == null && mProperties != null) {
+            workingDir = mProperties.getDefaultWorkingDirectory();
+        }
+        if (intent.hasExtra(EXTRA_ENVIRONMENT_ID)) {
+            mCurrentEnvironmentId = intent.getStringExtra(EXTRA_ENVIRONMENT_ID);
+        }
+        final String finalCommand = command;
+        final String finalWorkingDir = workingDir;
+        final String finalEnvId = mCurrentEnvironmentId;
+
+        TermuxInstaller.setupBootstrapIfNeeded(this, () -> {
+            if (mTermuxService == null) return;
+            try {
+                String bashrc = TermuxConstants.TERMUX_ETC_PREFIX_DIR_PATH + "/bash.bashrc";
+                String bashBin = TermuxConstants.TERMUX_BIN_PREFIX_DIR_PATH + "/bash";
+                String[] args = new String[]{"--noprofile", "--rcfile", bashrc, "-c", finalCommand};
+                String sessionName = (finalEnvId != null && !finalEnvId.isEmpty()) ? finalEnvId : "Terminal";
+                com.termux.shared.termux.shell.command.runner.terminal.TermuxSession newSession =
+                    mTermuxService.createTermuxSession(bashBin, args, null, finalWorkingDir, false, sessionName);
+                if (newSession != null) {
+                    mTermuxTerminalSessionActivityClient.setCurrentSession(newSession.getTerminalSession());
+                }
+                updateTerminalWatermark();
+            } catch (Exception e) {
+                Logger.logStackTraceWithMessage(LOG_TAG, "Failed to execute custom command", e);
+            }
+        });
+    }
+
     /**
      * Part of the {@link ServiceConnection} interface. The service is bound with
      * {@link #bindService(Intent, ServiceConnection, int)} in {@link #onCreate(Bundle)} which will cause a call to this
@@ -394,20 +489,17 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         final Intent intent = getIntent();
         setIntent(null);
 
+        // Update the {@link TerminalSession} and {@link TerminalEmulator} clients.
+        mTermuxService.setTermuxTerminalSessionClient(mTermuxTerminalSessionActivityClient);
+
+        if (intent != null && intent.hasExtra(EXTRA_CUSTOM_COMMAND)) {
+            handleCustomCommandIntent(intent);
+            return;
+        }
+
         if (mTermuxService.isTermuxSessionsEmpty()) {
             if (mIsVisible) {
-                TermuxInstaller.setupBootstrapIfNeeded(TermuxActivity.this, () -> {
-                    if (mTermuxService == null) return; // Activity might have been destroyed.
-                    try {
-                        boolean launchFailsafe = false;
-                        if (intent != null && intent.getExtras() != null) {
-                            launchFailsafe = intent.getExtras().getBoolean(TERMUX_ACTIVITY.EXTRA_FAILSAFE_SESSION, false);
-                        }
-                        mTermuxTerminalSessionActivityClient.addNewSession(launchFailsafe, null);
-                    } catch (WindowManager.BadTokenException e) {
-                        // Activity finished - ignore.
-                    }
-                });
+                com.termux.app.ui.sessions.SessionsDialogHelper.INSTANCE.showSessionsManagerDialog(this, mTermuxService);
             } else {
                 // The service connected while not in foreground - just bail out.
                 finishActivityIfNotFinishing();
@@ -424,9 +516,6 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
                 mTermuxTerminalSessionActivityClient.setCurrentSession(mTermuxTerminalSessionActivityClient.getCurrentStoredSessionOrLast());
             }
         }
-
-        // Update the {@link TerminalSession} and {@link TerminalEmulator} clients.
-        mTermuxService.setTermuxTerminalSessionClient(mTermuxTerminalSessionActivityClient);
     }
 
     @Override
@@ -442,7 +531,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
 
 
-    private void reloadProperties() {
+    public void reloadProperties() {
         mProperties.loadTermuxPropertiesFromDisk();
 
         if (mTermuxTerminalViewClient != null)
@@ -514,8 +603,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         final ViewPager terminalToolbarViewPager = getTerminalToolbarViewPager();
         if (mPreferences.shouldShowTerminalToolbar()) terminalToolbarViewPager.setVisibility(View.VISIBLE);
 
-        ViewGroup.LayoutParams layoutParams = terminalToolbarViewPager.getLayoutParams();
-        mTerminalToolbarDefaultHeight = layoutParams.height;
+        float density = getResources().getDisplayMetrics().density;
+        mTerminalToolbarDefaultHeight = 40.0f * density;
 
         setTerminalToolbarHeight();
 
@@ -527,15 +616,23 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         terminalToolbarViewPager.addOnPageChangeListener(new TerminalToolbarViewPager.OnPageChangeListener(this, terminalToolbarViewPager));
     }
 
-    private void setTerminalToolbarHeight() {
+    public void setTerminalToolbarHeight() {
         final ViewPager terminalToolbarViewPager = getTerminalToolbarViewPager();
         if (terminalToolbarViewPager == null) return;
 
         ViewGroup.LayoutParams layoutParams = terminalToolbarViewPager.getLayoutParams();
-        layoutParams.height = Math.round(mTerminalToolbarDefaultHeight *
-            (mTermuxTerminalExtraKeys.getExtraKeysInfo() == null ? 0 : mTermuxTerminalExtraKeys.getExtraKeysInfo().getMatrix().length) *
-            mProperties.getTerminalToolbarHeightScaleFactor());
+        int rows = 1;
+        if (mTermuxTerminalExtraKeys != null && mTermuxTerminalExtraKeys.getExtraKeysInfo() != null) {
+            rows = mTermuxTerminalExtraKeys.getExtraKeysInfo().getMatrix().length;
+        }
+        layoutParams.height = Math.round(mTerminalToolbarDefaultHeight * rows * mProperties.getTerminalToolbarHeightScaleFactor());
         terminalToolbarViewPager.setLayoutParams(layoutParams);
+    }
+
+    public void toggleExpandMoreKeys() {
+        if (mTermuxTerminalExtraKeys != null) {
+            mTermuxTerminalExtraKeys.toggleExpandMoreKeys();
+        }
     }
 
     public void toggleTerminalToolbar() {
@@ -594,6 +691,210 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         });
     }
 
+    private LinearLayout mLayoutSessionTabsContainer;
+    private com.termux.app.ui.termius.TermiusExtendedPanelController mTermiusExtendedPanelController;
+
+    private void setTermiusBottomDockView() {
+        View btnDrawer = findViewById(R.id.btn_bottom_bar_drawer);
+        if (btnDrawer != null) {
+            btnDrawer.setOnClickListener(v -> {
+                DrawerLayout drawer = getDrawer();
+                if (drawer != null) {
+                    if (drawer.isDrawerOpen(Gravity.LEFT)) {
+                        drawer.closeDrawer(Gravity.LEFT);
+                    } else {
+                        drawer.openDrawer(Gravity.LEFT);
+                    }
+                }
+            });
+            btnDrawer.setOnLongClickListener(v -> {
+                com.termux.app.ui.termius.TermiusSessionDialogHelper.showSessionsDialog(this);
+                return true;
+            });
+        }
+
+        mLayoutSessionTabsContainer = findViewById(R.id.layout_session_tabs_container);
+
+        View btnNewSession = findViewById(R.id.btn_bottom_bar_new_session);
+        if (btnNewSession != null) {
+            btnNewSession.setOnClickListener(v -> {
+                if (mTermuxTerminalSessionActivityClient != null) {
+                    mTermuxTerminalSessionActivityClient.addNewSession(false, null);
+                }
+            });
+            btnNewSession.setOnLongClickListener(v -> {
+                TextInputDialogUtils.textInput(TermuxActivity.this, R.string.title_create_named_session, null,
+                    R.string.action_create_named_session_confirm, text -> mTermuxTerminalSessionActivityClient.addNewSession(false, text),
+                    R.string.action_new_session_failsafe, text -> mTermuxTerminalSessionActivityClient.addNewSession(true, text),
+                    -1, null, null);
+                return true;
+            });
+        }
+
+        View rootView = findViewById(R.id.activity_termux_root_view);
+        mTermiusExtendedPanelController = new com.termux.app.ui.termius.TermiusExtendedPanelController(this);
+        mTermiusExtendedPanelController.init(rootView != null ? rootView : findViewById(android.R.id.content));
+
+        View btnKeyboard = findViewById(R.id.btn_bottom_bar_keyboard);
+        if (btnKeyboard != null) {
+            btnKeyboard.setOnClickListener(v -> {
+                boolean isExtendedOpen = (mTermiusExtendedPanelController != null && mTermiusExtendedPanelController.isVisible());
+                boolean isKeyboardVisible = mIsSoftKeyboardOpen || com.termux.shared.view.KeyboardUtils.isSoftKeyboardVisible(this);
+
+                if (isExtendedOpen) {
+                    // Extended panel is open (Photo 3) -> Close panel and open soft keyboard (Photo 2)
+                    mTermiusExtendedPanelController.hide();
+                    mIsSoftKeyboardOpen = true;
+                    com.termux.shared.view.KeyboardUtils.showSoftKeyboard(this, mTerminalView);
+                } else if (isKeyboardVisible) {
+                    // Soft keyboard is open (Photo 2) -> Close soft keyboard and open extended panel (Photo 3)
+                    mIsSoftKeyboardOpen = false;
+                    com.termux.shared.view.KeyboardUtils.hideSoftKeyboard(this, mTerminalView);
+                    mTermiusExtendedPanelController.show(com.termux.app.ui.termius.TermiusExtendedPanelController.TAB_KEYPAD);
+                } else {
+                    // Neither is open (Photo 1) -> Open soft keyboard (Photo 2)
+                    mIsSoftKeyboardOpen = true;
+                    com.termux.shared.view.KeyboardUtils.showSoftKeyboard(this, mTerminalView);
+                }
+            });
+            btnKeyboard.setOnLongClickListener(v -> {
+                toggleTerminalToolbar();
+                return true;
+            });
+        }
+
+        View root = findViewById(R.id.activity_termux_root_view);
+        if (root != null) {
+            root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+                if (mTermiusExtendedPanelController != null && mTermiusExtendedPanelController.isVisible()) {
+                    updateKeyboardToggleIcon(true);
+                } else {
+                    updateKeyboardToggleIcon(false);
+                }
+            });
+        }
+
+        updateTermiusSessionsTabBar();
+        com.termux.app.ui.theme.AppThemeManager.INSTANCE.applyToTermuxActivity(this);
+    }
+
+    public void showExtendedPanel(int tab) {
+        if (mTermiusExtendedPanelController != null) {
+            mTermiusExtendedPanelController.show(tab);
+        }
+    }
+
+    public void hideExtendedPanel() {
+        if (mTermiusExtendedPanelController != null) {
+            mTermiusExtendedPanelController.hide();
+        }
+    }
+
+    private boolean mIsSoftKeyboardOpen = false;
+
+    public void updateKeyboardToggleIcon(boolean isExtendedPanelOpen) {
+        ImageButton btnKeyboard = findViewById(R.id.btn_bottom_bar_keyboard);
+        if (btnKeyboard == null) return;
+        if (isExtendedPanelOpen) {
+            btnKeyboard.setImageResource(R.drawable.ic_keyboard_black_24dp);
+        } else if (com.termux.shared.view.KeyboardUtils.isSoftKeyboardVisible(this)) {
+            mIsSoftKeyboardOpen = true;
+            btnKeyboard.setImageResource(R.drawable.ic_termius_grid);
+        } else {
+            mIsSoftKeyboardOpen = false;
+            btnKeyboard.setImageResource(R.drawable.ic_keyboard_black_24dp);
+        }
+    }
+
+    public void updateTermiusSessionsTabBar() {
+        runOnUiThread(() -> {
+            if (mLayoutSessionTabsContainer == null || mTermuxService == null) return;
+            mLayoutSessionTabsContainer.removeAllViews();
+
+            List<TermuxSession> sessions = mTermuxService.getTermuxSessions();
+            TerminalSession currentSession = getCurrentSession();
+            LayoutInflater inflater = LayoutInflater.from(this);
+
+            com.termux.app.ui.theme.AppUiTheme theme = com.termux.app.ui.theme.AppThemeManager.INSTANCE.getActiveTheme(this);
+            int accent = theme.getPrimaryAccent();
+            int cardBg = theme.getCardBackground();
+            int cardStroke = theme.getCardStroke();
+            int textSec = theme.getTextSecondary();
+
+            for (int i = 0; i < sessions.size(); i++) {
+                TermuxSession termuxSession = sessions.get(i);
+                TerminalSession session = termuxSession.getTerminalSession();
+                if (session == null) continue;
+
+                View chip = inflater.inflate(R.layout.item_termius_tab_chip, mLayoutSessionTabsContainer, false);
+                View root = chip.findViewById(R.id.layout_tab_chip_root);
+                View statusDot = chip.findViewById(R.id.tab_status_dot);
+                TextView tvTitle = chip.findViewById(R.id.tv_tab_title);
+                ImageButton btnClose = chip.findViewById(R.id.btn_tab_close);
+
+                boolean isCurrent = (currentSession != null && currentSession.equals(session));
+                boolean isRunning = session.isRunning();
+
+                float density = getResources().getDisplayMetrics().density;
+                if (isCurrent) {
+                    android.graphics.drawable.GradientDrawable activeGd = new android.graphics.drawable.GradientDrawable();
+                    activeGd.setCornerRadius(density * 8.0f);
+                    activeGd.setColor(Color.argb(45, Color.red(accent), Color.green(accent), Color.blue(accent)));
+                    activeGd.setStroke((int) (density * 1.5f), accent);
+                    root.setBackground(activeGd);
+                } else {
+                    android.graphics.drawable.GradientDrawable inactiveGd = new android.graphics.drawable.GradientDrawable();
+                    inactiveGd.setCornerRadius(density * 8.0f);
+                    inactiveGd.setColor(cardBg);
+                    inactiveGd.setStroke((int) (density * 1.0f), cardStroke);
+                    root.setBackground(inactiveGd);
+                }
+
+                if (statusDot != null) {
+                    int dotColor = isRunning ? (isCurrent ? accent : Color.argb(180, Color.red(accent), Color.green(accent), Color.blue(accent))) : Color.parseColor("#FF5370");
+                    statusDot.setBackgroundTintList(android.content.res.ColorStateList.valueOf(dotColor));
+                }
+
+                String customName = session.mSessionName;
+                String termTitle = session.getTitle();
+                String displayName = (i + 1) + ". " + (!TextUtils.isEmpty(customName) ? customName : (!TextUtils.isEmpty(termTitle) ? termTitle : "Termux"));
+                if (tvTitle != null) {
+                    tvTitle.setText(displayName);
+                    tvTitle.setTextColor(isCurrent ? accent : textSec);
+                }
+
+                final TerminalSession targetSession = session;
+                root.setOnClickListener(v -> {
+                    if (mTermuxTerminalSessionActivityClient != null) {
+                        mTermuxTerminalSessionActivityClient.setCurrentSession(targetSession);
+                    }
+                });
+
+                root.setOnLongClickListener(v -> {
+                    if (mTermuxTerminalSessionActivityClient != null) {
+                        mTermuxTerminalSessionActivityClient.renameSession(targetSession);
+                    }
+                    return true;
+                });
+
+                if (btnClose != null) {
+                    btnClose.setColorFilter(isCurrent ? accent : textSec);
+                    btnClose.setOnClickListener(v -> {
+                        if (mTermuxTerminalSessionActivityClient != null) {
+                            mTermuxTerminalSessionActivityClient.deleteSession(targetSession);
+                        }
+                    });
+                }
+
+                mLayoutSessionTabsContainer.addView(chip);
+            }
+        });
+    }
+
+    public void updateTopBarSessionTitle() {
+        updateTermiusSessionsTabBar();
+    }
+
 
 
 
@@ -601,6 +902,10 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     @SuppressLint("RtlHardcoded")
     @Override
     public void onBackPressed() {
+        if (mTermiusExtendedPanelController != null && mTermiusExtendedPanelController.isVisible()) {
+            mTermiusExtendedPanelController.hide();
+            return;
+        }
         if (getDrawer().isDrawerOpen(Gravity.LEFT)) {
             getDrawer().closeDrawers();
         } else {
@@ -611,6 +916,12 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     public void finishActivityIfNotFinishing() {
         // prevent duplicate calls to finish() if called from multiple places
         if (!TermuxActivity.this.isFinishing()) {
+            try {
+                Intent intent = new Intent(this, WorkspaceActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+            } catch (Exception ignored) {
+            }
             finish();
         }
     }
@@ -718,7 +1029,11 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         b.setMessage(R.string.title_confirm_kill_process);
         b.setPositiveButton(android.R.string.yes, (dialog, id) -> {
             dialog.dismiss();
-            session.finishIfRunning();
+            if (mTermuxTerminalSessionActivityClient != null) {
+                mTermuxTerminalSessionActivityClient.deleteSession(session);
+            } else {
+                session.finishIfRunning();
+            }
         });
         b.setNegativeButton(android.R.string.no, null);
         b.show();
@@ -735,19 +1050,9 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     }
 
     private void showStylingDialog() {
-        Intent stylingIntent = new Intent();
-        stylingIntent.setClassName(TermuxConstants.TERMUX_STYLING_PACKAGE_NAME, TermuxConstants.TERMUX_STYLING_APP.TERMUX_STYLING_ACTIVITY_NAME);
-        try {
-            startActivity(stylingIntent);
-        } catch (ActivityNotFoundException | IllegalArgumentException e) {
-            // The startActivity() call is not documented to throw IllegalArgumentException.
-            // However, crash reporting shows that it sometimes does, so catch it here.
-            new AlertDialog.Builder(this).setMessage(getString(R.string.error_styling_not_installed))
-                .setPositiveButton(R.string.action_styling_install,
-                    (dialog, which) -> ActivityUtils.startActivity(this, new Intent(Intent.ACTION_VIEW, Uri.parse(TermuxConstants.TERMUX_STYLING_FDROID_PACKAGE_URL))))
-                .setNegativeButton(android.R.string.cancel, null).show();
-        }
+        startActivity(new Intent(this, TerminalStylingActivity.class));
     }
+
     private void toggleKeepScreenOn() {
         if (mTerminalView.getKeepScreenOn()) {
             mTerminalView.setKeepScreenOn(false);
@@ -855,8 +1160,20 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     }
 
 
+    public TermuxSessionsListViewController getTermuxSessionListViewController() {
+        return mTermuxSessionListViewController;
+    }
+
+    public com.termux.app.ui.termius.TermiusExtendedPanelController getTermiusExtendedPanelController() {
+        return mTermiusExtendedPanelController;
+    }
+
     public void termuxSessionListNotifyUpdated() {
         mTermuxSessionListViewController.notifyDataSetChanged();
+    }
+
+    public void showSessionsOverlay() {
+        com.termux.app.ui.sessions.SessionsDialogHelper.INSTANCE.showSessionsManagerDialog(this, getTermuxService());
     }
 
     public boolean isVisible() {
@@ -988,6 +1305,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
         if (mTermuxTerminalViewClient != null)
             mTermuxTerminalViewClient.onReloadActivityStyling();
+
+        com.termux.app.ui.theme.AppThemeManager.INSTANCE.applyToTermuxActivity(this);
 
         // To change the activity and drawer theme, activity needs to be recreated.
         // It will destroy the activity, including all stored variables and views, and onCreate()

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:background="#ff121212" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.AppBarLayout android:background="#ff1e1e1e" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.google.android.material.appbar.MaterialToolbar android:id="@id/toolbar_styling" android:layout_width="fill_parent" android:layout_height="?actionBarSize" app:navigationIcon="@android:drawable/ic_menu_revert" app:title="Terminal Styling" app:titleTextColor="#ffffffff" />
+    </com.google.android.material.appbar.AppBarLayout>
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <LinearLayout android:orientation="vertical" android:padding="16.0dip" android:paddingBottom="100.0dip" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ff2979ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="Live Terminal Preview" />
+            <com.google.android.material.card.MaterialCardView android:id="@id/card_terminal_preview" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" app:cardBackgroundColor="#ff282a36" app:cardCornerRadius="12.0dip" app:strokeColor="#33ffffff" app:strokeWidth="1.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="#1a000000" android:paddingLeft="12.0dip" android:paddingRight="12.0dip" android:layout_width="fill_parent" android:layout_height="32.0dip">
+                        <View android:background="@drawable/terminal_scroll_shape" android:layout_width="10.0dip" android:layout_height="10.0dip" android:backgroundTint="#ffff5f56" />
+                        <View android:background="@drawable/terminal_scroll_shape" android:layout_width="10.0dip" android:layout_height="10.0dip" android:layout_marginStart="6.0dip" android:backgroundTint="#ffffbd2e" />
+                        <View android:background="@drawable/terminal_scroll_shape" android:layout_width="10.0dip" android:layout_height="10.0dip" android:layout_marginStart="6.0dip" android:backgroundTint="#ff27c93f" />
+                        <TextView android:textSize="11.0sp" android:textColor="#88ffffff" android:gravity="center" android:id="@id/tv_preview_title" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="u0_a372@localhost:~" android:layout_weight="1.0" />
+                    </LinearLayout>
+                    <TextView android:textSize="13.0sp" android:textColor="#fff8f8f2" android:id="@id/tv_terminal_preview_text" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="u0_a372@localhost:~$ uname -m\naarch64\nu0_a372@localhost:~$ proot-distro login ubuntu\nroot@localhost:~# apt update &amp;&amp; echo 'Ready!'\n[✓] 16KB Page-Size Aligned\nroot@localhost:~# _" android:lineSpacingExtra="4.0dip" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4.0dip" android:text="Color Palette &amp; Themes" />
+            <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="Select a high-contrast syntax palette for the terminal" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_themes" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="24.0dip" android:nestedScrollingEnabled="false" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="4.0dip">
+                <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Terminal Fonts" android:layout_weight="1.0" />
+                <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:textColor="#ff2979ff" android:id="@id/btn_import_font" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+ Custom TTF" style="@style/Widget.Material3.Button.TextButton" />
+            </LinearLayout>
+            <TextView android:textSize="12.0sp" android:textColor="#ff888888" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:text="Developer monospaced fonts with crisp terminal legibility" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rv_fonts" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="24.0dip" android:nestedScrollingEnabled="false" />
+            <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:text="Font Size" />
+            <com.google.android.material.card.MaterialCardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="24.0dip" app:cardBackgroundColor="#ff1a1a1a" app:cardCornerRadius="12.0dip" app:strokeColor="#22ffffff" app:strokeWidth="1.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <com.google.android.material.button.MaterialButton android:textSize="20.0sp" android:textColor="#ffffffff" android:id="@id/btn_font_size_minus" android:layout_width="48.0dip" android:layout_height="48.0dip" android:text="-" android:backgroundTint="#33ffffff" app:cornerRadius="24.0dip" />
+                    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tv_font_size_display" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="14 sp" android:layout_weight="1.0" />
+                    <com.google.android.material.button.MaterialButton android:textSize="20.0sp" android:textColor="#ffffffff" android:id="@id/btn_font_size_plus" android:layout_width="48.0dip" android:layout_height="48.0dip" android:text="+" android:backgroundTint="#33ffffff" app:cornerRadius="24.0dip" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.button.MaterialButton android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/btn_apply_styling" android:layout_width="fill_parent" android:layout_height="56.0dip" android:text="Apply Styling to Terminal" android:backgroundTint="#ff2979ff" app:cornerRadius="12.0dip" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

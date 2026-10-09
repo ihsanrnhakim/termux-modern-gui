@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bottom_sheet_background" android:paddingTop="12.0dip" android:paddingBottom="24.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="20.0dip" android:paddingEnd="20.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:layout_gravity="center_horizontal" android:background="#ff45475a" android:layout_width="40.0dip" android:layout_height="4.0dip" android:layout_marginBottom="16.0dip" />
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip">
+        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toStartOf="@id/btn_close_theme_sheet" android:layout_alignParentStart="true">
+            <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ffcdd6f4" android:id="@id/tv_theme_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Terminal Themes Gallery" />
+            <TextView android:textSize="12.0sp" android:textColor="#ffa6adc8" android:id="@id/tv_theme_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Choose from 16 modern developer color palettes" />
+        </LinearLayout>
+        <ImageButton android:id="@id/btn_close_theme_sheet" android:background="?selectableItemBackgroundBorderless" android:layout_width="36.0dip" android:layout_height="36.0dip" android:src="@drawable/ic_close" android:layout_centerVertical="true" android:contentDescription="Close" android:layout_alignParentEnd="true" app:tint="#ffa6adc8" />
+    </RelativeLayout>
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxHeight="460.0dip">
+        <LinearLayout android:orientation="vertical" android:id="@id/layout_themes_container" android:paddingTop="4.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>
