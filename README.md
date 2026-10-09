@@ -166,3 +166,4 @@ This project is licensed under the **GNU General Public License v3.0** (GPLv3). 
 
 - Original [Termux](https://github.com/termux/termux-app) team and contributors.
 - Inspired by the terminal UI workflow of [Termius](https://termius.com).
+

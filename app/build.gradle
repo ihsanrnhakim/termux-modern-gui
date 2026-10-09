@@ -49,8 +49,8 @@ android {
     defaultConfig {
         minSdkVersion project.properties.minSdkVersion.toInteger()
         targetSdkVersion project.properties.targetSdkVersion.toInteger()
-        versionCode 100
-        versionName "1.0.0"
+        versionCode 121
+        versionName "1.2.1"
 
         if (appVersionName) versionName = appVersionName
         validateVersionName(versionName)
@@ -253,5 +253,6 @@ afterEvaluate {
         variant.javaCompileProvider.get().dependsOn(downloadBootstraps)
     }
 }
+
 
 
