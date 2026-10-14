@@ -62,7 +62,7 @@ public final class TermuxInstaller {
     private static final String LOG_TAG = "TermuxInstaller";
 
     /** Performs bootstrap setup if necessary. */
-    static void setupBootstrapIfNeeded(final Activity activity, final Runnable whenDone) {
+    public static void setupBootstrapIfNeeded(final Activity activity, final Runnable whenDone) {
         String bootstrapErrorMessage;
         Error filesDirectoryAccessibleError;
 
@@ -102,15 +102,20 @@ public final class TermuxInstaller {
             return;
         }
 
-        // If prefix directory exists, even if its a symlink to a valid directory and symlink is not broken/dangling
-        if (FileUtils.directoryFileExists(TERMUX_PREFIX_DIR_PATH, true)) {
-            if (TermuxFileUtils.isTermuxPrefixDirectoryEmpty()) {
-                Logger.logInfo(LOG_TAG, "The termux prefix directory \"" + TERMUX_PREFIX_DIR_PATH + "\" exists but is empty or only contains specific unimportant files.");
-            } else {
-                extractDistroSupportBundle(activity);
-                whenDone.run();
-                return;
-            }
+        File bashFile = new File(TermuxConstants.TERMUX_BIN_PREFIX_DIR_PATH, "bash");
+        File shFile = new File(TermuxConstants.TERMUX_BIN_PREFIX_DIR_PATH, "sh");
+        boolean isBootstrapInstalled = FileUtils.directoryFileExists(TERMUX_PREFIX_DIR_PATH, true)
+            && !TermuxFileUtils.isTermuxPrefixDirectoryEmpty()
+            && (bashFile.canExecute() || shFile.canExecute());
+
+        if (isBootstrapInstalled) {
+            extractDistroSupportBundle(activity);
+            if (whenDone != null) whenDone.run();
+            return;
+        }
+
+        if (FileUtils.directoryFileExists(TERMUX_PREFIX_DIR_PATH, true) && TermuxFileUtils.isTermuxPrefixDirectoryEmpty()) {
+            Logger.logInfo(LOG_TAG, "The termux prefix directory \"" + TERMUX_PREFIX_DIR_PATH + "\" exists but is empty or only contains specific unimportant files.");
         } else if (FileUtils.fileExists(TERMUX_PREFIX_DIR_PATH, false)) {
             Logger.logInfo(LOG_TAG, "The termux prefix directory \"" + TERMUX_PREFIX_DIR_PATH + "\" does not exist but another file exists at its destination.");
         }
@@ -223,7 +228,9 @@ public final class TermuxInstaller {
                     // Recreate env file since termux prefix was wiped earlier
                     TermuxShellEnvironment.writeEnvironmentToFile(activity);
 
-                    activity.runOnUiThread(whenDone);
+                    if (whenDone != null) {
+                        activity.runOnUiThread(whenDone);
+                    }
 
                 } catch (final Exception e) {
                     showBootstrapErrorDialog(activity, whenDone, Logger.getStackTracesMarkdownString(null, Logger.getStackTracesStringArray(e)));

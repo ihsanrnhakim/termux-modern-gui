@@ -52,12 +52,7 @@ public final class WorkspaceActivity extends AppCompatActivity implements Servic
         setContentView(R.layout.activity_workspace);
         AppThemeManager.INSTANCE.applyToActivity(this);
 
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                TermuxInstaller.extractDistroSupportBundle(WorkspaceActivity.this.getApplicationContext());
-            }
-        }).start();
+        TermuxInstaller.setupBootstrapIfNeeded(this, null);
 
         Intent serviceIntent = new Intent(this, TermuxService.class);
         startService(serviceIntent);

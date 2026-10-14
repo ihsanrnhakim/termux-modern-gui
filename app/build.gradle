@@ -217,14 +217,7 @@ def downloadBootstrap(File baseDir, String arch, String expectedChecksum, String
     }
 }
 
-clean {
-    def baseDir = projectDir
-    doLast {
-        def tree = fileTree(new File(baseDir, 'src/main/cpp'))
-        tree.include 'bootstrap-*.zip'
-        tree.each { it.delete() }
-    }
-}
+
 
 task downloadBootstraps() {
     def packageVariant = project.ext.packageVariant

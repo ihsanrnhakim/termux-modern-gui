@@ -25,6 +25,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.termux.R;
 import com.termux.app.TermuxActivity;
+import com.termux.app.TermuxInstaller;
 import com.termux.app.TermuxService;
 import com.termux.app.domain.EnvironmentManager;
 import com.termux.app.ui.theme.AppThemeManager;
@@ -110,12 +111,14 @@ public final class SessionsDialogHelper {
         btnCloseSheet.setOnClickListener(v -> dialog.dismiss());
 
         btnAddSession.setOnClickListener(v -> {
-            TermuxSession newTermuxSession = service.createTermuxSession(null, null, null, null, false, null);
-            if (newTermuxSession != null) {
-                setCurrentSessionHandle(activity, newTermuxSession.getTerminalSession().mHandle);
-            }
-            dialog.dismiss();
-            openTermuxActivity(activity);
+            TermuxInstaller.setupBootstrapIfNeeded(activity, () -> {
+                TermuxSession newTermuxSession = service.createTermuxSession(null, null, null, null, false, null);
+                if (newTermuxSession != null) {
+                    setCurrentSessionHandle(activity, newTermuxSession.getTerminalSession().mHandle);
+                }
+                dialog.dismiss();
+                openTermuxActivity(activity);
+            });
         });
 
         boolean hasUbuntu = EnvironmentManager.INSTANCE.isDistroInstalled("ubuntu");
@@ -123,14 +126,16 @@ public final class SessionsDialogHelper {
         if (hasUbuntu) {
             btnAddUbuntuSession.setVisibility(View.VISIBLE);
             btnAddUbuntuSession.setOnClickListener(v -> {
-                String cmd = "proot-distro login ubuntu --shared-tmp";
-                String[] args = new String[]{"-c", cmd};
-                TermuxSession newTermuxSession = service.createTermuxSession(null, args, null, null, false, "Ubuntu");
-                if (newTermuxSession != null) {
-                    setCurrentSessionHandle(activity, newTermuxSession.getTerminalSession().mHandle);
-                }
-                dialog.dismiss();
-                openTermuxActivity(activity);
+                TermuxInstaller.setupBootstrapIfNeeded(activity, () -> {
+                    String cmd = "proot-distro login ubuntu --shared-tmp";
+                    String[] args = new String[]{"-c", cmd};
+                    TermuxSession newTermuxSession = service.createTermuxSession(null, args, null, null, false, "Ubuntu");
+                    if (newTermuxSession != null) {
+                        setCurrentSessionHandle(activity, newTermuxSession.getTerminalSession().mHandle);
+                    }
+                    dialog.dismiss();
+                    openTermuxActivity(activity);
+                });
             });
         } else {
             btnAddUbuntuSession.setVisibility(View.GONE);

@@ -499,7 +499,10 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
         if (mTermuxService.isTermuxSessionsEmpty()) {
             if (mIsVisible) {
-                com.termux.app.ui.sessions.SessionsDialogHelper.INSTANCE.showSessionsManagerDialog(this, mTermuxService);
+                TermuxInstaller.setupBootstrapIfNeeded(this, () -> {
+                    if (mTermuxService == null) return;
+                    mTermuxTerminalSessionActivityClient.addNewSession(false, null);
+                });
             } else {
                 // The service connected while not in foreground - just bail out.
                 finishActivityIfNotFinishing();
