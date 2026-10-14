@@ -241,7 +241,7 @@ public final class SettingsFragment extends Fragment {
         }
         TextView textView = (TextView) viewInflate.findViewById(R.id.tv_app_version);
         if (textView != null) {
-            textView.setText("v1.2.1 • 16KB ELF Aligned (Android 15+ Ready)");
+            textView.setText("v1.3.0 • 16KB ELF Aligned (Android 15+ Ready)");
         }
         TextView textView2 = (TextView) viewInflate.findViewById(R.id.tv_app_details);
         if (textView2 != null) {

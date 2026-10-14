@@ -13,6 +13,6 @@
     </LinearLayout>
     <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="32.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true">
         <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ff60a5fa" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="By IrnHakim" android:letterSpacing="0.06" />
-        <TextView android:textSize="11.0sp" android:textColor="#ff4b5563" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="v1.2.1" />
+        <TextView android:textSize="11.0sp" android:textColor="#ff4b5563" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="v1.3.0" />
     </LinearLayout>
 </RelativeLayout>
